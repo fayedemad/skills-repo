@@ -18,6 +18,7 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       commit-hygiene/          small focused commits and clear messages
       review-checklist/        review code changes for bugs and risks
       write-tests/             tests that fail when the code is wrong
+      local-env/               run, reset, verify and extend a local container stack
     specific/              skills tied to one setup, one folder per setup
       <setup>/<skill-name>/SKILL.md
 
