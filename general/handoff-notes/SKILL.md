@@ -1,23 +1,37 @@
 ---
 name: handoff-notes
-description: Use at the end of a session or before context resets, to write a short note so a fresh session can continue without rereading everything. Use it whenever the user says they are stopping, done for the day, switching sessions, or asks for a summary of where the work stands for later.
+description: Use at the end of a session or before context resets, to write a short note so a fresh session can continue without rereading everything. Use it whenever the user says they are stopping, done for the day, switching sessions, or asks for a summary of where the work stands for later. Also use it to refresh an existing note after changes that touch what it records.
 ---
 
 # Handoff notes
 
 The next session starts with nothing. Leave it what it needs and no more.
 
-## Write the note
+## 1. Check reality before writing
+A note written from memory goes stale. Run the checks first and write what they show:
+- Version control: current branch, uncommitted files, commits not yet pushed.
+- The project's test, build or smoke commands, if cheap. Record what passed and when.
+- Anything running that the next session depends on (containers, servers, background jobs).
+- Read the existing note. Compare each line with what you just found. Fix or delete lines that are no longer true.
 
+## 2. Write the note
 Put it in one file (for example HANDOFF.md or STATE.md), replacing the old note, not appending forever. Keep it under a page:
 
 - **Goal:** one line on what the work is for.
-- **Done:** what is finished and verified.
+- **State of the repo:** branch, unpushed commits, uncommitted files, running services, which checks last passed.
+- **Done:** what is finished and verified, with the command or test that showed it.
 - **In progress:** what is half done, and the exact state it was left in.
+- **Known gaps:** what is untested, skipped or deviates from the plan, and why.
 - **Next:** the next steps in order, starting with the very next action.
 - **Decisions:** the key choices made, each with a one-line reason, or an id from the decision log.
 - **Open questions:** what is waiting on the user or on information.
 - **Pointers:** files and commands the next session needs, with paths.
+
+## 3. Keep it current
+When later work changes anything the note records (status, a verified item, a gap, a decision, a remote, a tool), re-read the note and update it in the same piece of work.
+
+## 4. Make the next session read it
+The project's always-loaded instructions (for example CLAUDE.md or AGENTS.md) should say: "At session start, read the handoff note first." If that line is missing, suggest adding it.
 
 ## Rules
 
