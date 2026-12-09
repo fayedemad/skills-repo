@@ -20,7 +20,7 @@ Specs, plans and docs fill the context fast. Save tokens by removing waste, neve
 
 7. Start with the outline or table of contents. To find something, search first, then read a small range around the hit.
 8. If the spec has an index that says what to read for which task, use it. If a big spec has none, create a short one and keep it current.
-9. For a broad sweep across many files, a subagent can read everything and return the conclusion with file paths. Ask it to include any constraints it saw, and open the key files yourself before relying on its summary for a decision.
+9. For a broad sweep across many files, delegate it if your setup allows (a separate agent or a search tool) so one pass reads everything and returns the conclusion with file paths. Ask for any constraints it saw, and open the key files yourself before relying on its summary for a decision.
 
 ## Guardrails: when to read more
 

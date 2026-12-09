@@ -1,6 +1,8 @@
 # Skills
 
-Reusable skills for working with Claude.
+Reusable skills for AI coding agents. Plain markdown, not tied to one tool.
+
+Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below.
 
 ## Layout
 
@@ -14,8 +16,6 @@ Reusable skills for working with Claude.
       handoff-notes/           leave a short note for the next session
       ask-before-assuming/     ask only about decisions that are the user's
       commit-hygiene/          small focused commits and clear messages
-      bug-triage/              find the root cause before fixing
-      verify-before-done/      run the checks and report honestly
     specific/              skills tied to one setup, one folder per setup
       <setup>/<skill-name>/SKILL.md
 
@@ -29,4 +29,6 @@ Reusable skills for working with Claude.
 
 ## Using a skill
 
-Copy the skill's folder into your skills location, or add it as a skill from its `SKILL.md`.
+Each skill is a folder with a `SKILL.md`. Tools that support the `SKILL.md` format can load the folder from their skills location. For any other tool, paste the file's contents into its instructions or reference it by path.
+
+For always-on rules, tools that read `AGENTS.md` pick it up from the repo root. A tool with its own file name can import it (Claude Code: put `@AGENTS.md` in `CLAUDE.md`).
