@@ -19,6 +19,7 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       review-checklist/        review code changes for bugs and risks
       write-tests/             tests that fail when the code is wrong
       local-env/               run, reset, verify and extend a local container stack
+      install-missing-tool/    detect the system, ask, install and verify a missing tool
     specific/              skills tied to one setup, one folder per setup
       <setup>/<skill-name>/SKILL.md
 

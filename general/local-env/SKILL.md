@@ -15,7 +15,7 @@ Read the repo's own entry points first: the local-env README (for example `deplo
 - A smoke check exits 0 only if every service is healthy, and tests through the public entry point, not just the container.
 - Test a reset from nothing, not only a restart. First-run-only logic (database init, realm import) is invisible otherwise.
 - Never print, commit or log generated secrets or certificates. Generate them by script and git-ignore them.
-- Anything that changes the machine (installing a tool, a system trust store, PATH) needs the owner's OK first.
+- Anything that changes the machine (installing a tool, a system trust store, PATH) needs the owner's OK first: use the `install-missing-tool` skill.
 
 ## 3. Add a service or dependency
 1. Pin the image tag. Confirm it exists before using it (`docker manifest inspect <image:tag>`). Never `latest`.
