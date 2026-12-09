@@ -8,6 +8,14 @@ Reusable skills for working with Claude.
       guided-system-design/    step-by-step system design where the user decides
       design-package-sync/     keep plan, UI designs, diagrams and tasks consistent
       lean-context/            keep context small in spec-driven work
+      decision-log/            record decisions, reasons and what they affect
+      spec-to-tasks/           turn an approved spec into small verifiable tasks
+      spec-review/             find gaps and contradictions before building
+      handoff-notes/           leave a short note for the next session
+      ask-before-assuming/     ask only about decisions that are the user's
+      commit-hygiene/          small focused commits and clear messages
+      bug-triage/              find the root cause before fixing
+      verify-before-done/      run the checks and report honestly
     specific/              skills tied to one setup, one folder per setup
       <setup>/<skill-name>/SKILL.md
 
