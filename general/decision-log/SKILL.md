@@ -1,6 +1,6 @@
 ---
 name: decision-log
-description: Use when a choice is made in design or implementation work, to record what was decided, why, and what it affects, so it is not re-debated later.
+description: Use when a choice is made in design or implementation work, to record what was decided, why, and what it affects, so it is not re-debated later. Use it whenever the user says "we decided", "let's go with", "record this", "write down the decision" or reports the outcome of a meeting or discussion.
 ---
 
 # Decision log

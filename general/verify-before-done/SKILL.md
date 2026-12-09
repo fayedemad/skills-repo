@@ -1,6 +1,6 @@
 ---
 name: verify-before-done
-description: Use before saying work is finished, to run the checks and report exactly what was and was not verified.
+description: Use before saying work is finished, to run the checks and report exactly what was and was not verified. Use it whenever you are about to say done, fixed, working or ready, and whenever the user asks "is it done", "does it work" or "can I ship this".
 ---
 
 # Verify before done

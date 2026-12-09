@@ -1,6 +1,6 @@
 ---
 name: bug-triage
-description: Use when something is broken, to find the root cause before fixing, instead of patching the symptom.
+description: Use when something is broken, to find the root cause before fixing, instead of patching the symptom. Use it whenever the user reports a crash, error, failing test or wrong behavior, or asks for a quick workaround such as wrapping the failure in try/except.
 ---
 
 # Bug triage

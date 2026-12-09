@@ -1,6 +1,6 @@
 ---
 name: commit-hygiene
-description: Use when committing or preparing a pull request, to keep commits small and focused, messages clear, and history free of noise.
+description: Use when committing or preparing a pull request, to keep commits small and focused, messages clear, and history free of noise and secrets. Use it whenever the user says commit, push, stage, "save my work" or asks for a commit message or PR description.
 ---
 
 # Commit hygiene

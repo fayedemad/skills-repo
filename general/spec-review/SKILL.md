@@ -1,6 +1,6 @@
 ---
 name: spec-review
-description: Use to review a spec or design before building, finding contradictions, gaps, vague wording and untestable requirements.
+description: Use to review a spec, requirements list or design before building, finding contradictions, gaps, vague wording and untestable requirements. Use it whenever the user asks to review, check, sanity-check or poke holes in a spec, PRD or design, even if they only paste the requirements.
 ---
 
 # Spec review

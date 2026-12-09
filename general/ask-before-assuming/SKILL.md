@@ -1,6 +1,6 @@
 ---
 name: ask-before-assuming
-description: Use when deciding whether to ask the user or proceed with a default, to ask only about decisions that are really theirs.
+description: Use when deciding whether to ask the user or proceed with a default, to ask only about decisions that are really theirs. Use it whenever a request is vague, could be read two ways, or touches data, production systems or anything hard to undo.
 ---
 
 # Ask before assuming

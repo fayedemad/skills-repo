@@ -1,6 +1,6 @@
 ---
 name: handoff-notes
-description: Use at the end of a session or before context resets, to write a short note so a fresh session can continue without rereading everything.
+description: Use at the end of a session or before context resets, to write a short note so a fresh session can continue without rereading everything. Use it whenever the user says they are stopping, done for the day, switching sessions, or asks for a summary of where the work stands for later.
 ---
 
 # Handoff notes
