@@ -7,6 +7,8 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
 ## Layout
 
     general/               skills that work for any project
+      brainstorming/           go from a blank page to one chosen idea, written up as an idea doc
+      planning/                turn a goal into an ordered, checkable plan saved as a plan doc
       guided-system-design/    step-by-step system design where the user decides
       design-package-sync/     keep plan, UI designs, diagrams and tasks consistent
       lean-context/            keep context small in spec-driven work
