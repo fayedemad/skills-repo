@@ -136,4 +136,9 @@ Let the user approve or adjust the plan before starting the work, unless they al
 
 A plan is a tool, not a contract: changing it when you learn something is the point. The file just makes sure those changes are recorded.
 
-If the user wants the steps turned into a detailed task backlog or tickets, the `spec-to-tasks` skill goes deeper on that.
+## Related skills
+
+- Before presenting a large or risky plan, review it with `spec-review` (its plan checks) and fix what it finds.
+- When a step involves writing tests, follow `write-tests`; its finish step ticks the plan's checkbox once tests pass.
+- When a step or milestone is done, review the change with `review-checklist`, which checks it against this plan's step and scope.
+- If the user wants the steps turned into a detailed task backlog or tickets, `spec-to-tasks` goes deeper on that.

@@ -99,4 +99,4 @@ Always finish by writing the document; a brainstorm that lives only in chat gets
 
 The open questions section matters as much as the idea itself: it is the honest list of what isn't known yet, and it is where planning or validation should start. Don't hide uncertainty to make the idea look finished.
 
-After writing it, tell the user where the file is, summarise the idea in two or three lines, and offer to move on to the `planning` skill to work out how to build it.
+After writing it, tell the user where the file is, summarise the idea in two or three lines, and offer to move on to the `planning` skill to work out how to build it. If the user wants a second opinion on the idea first, `spec-review` has checks for idea documents.

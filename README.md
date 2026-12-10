@@ -14,7 +14,7 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       lean-context/            keep context small in spec-driven work
       decision-log/            record decisions, reasons and what they affect
       spec-to-tasks/           turn an approved spec into small verifiable tasks
-      spec-review/             find gaps and contradictions before building
+      spec-review/             find gaps and contradictions in specs, designs, ideas and plans
       handoff-notes/           leave a short note for the next session
       ask-before-assuming/     ask only about decisions that are the user's
       commit-hygiene/          small focused commits and clear messages
