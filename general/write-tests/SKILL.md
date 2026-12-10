@@ -13,9 +13,27 @@ Scale the effort to the job: one test for a one-line fix, a test plan for a new 
 
 Before writing anything, look at what exists: test framework, runner command, file layout, naming, helpers, fixtures, factories, fakes, and how CI runs the tests. Match all of it. Do not add a new framework or style next to an existing one.
 
-Run the existing suite once before changing anything, so you know what already fails. A failure you inherit is not one you caused, and you should say so rather than fix it silently.
+Once you know where tests run (step 1b), run the existing suite once before changing anything, so you know what already fails. A failure you inherit is not one you caused, and you should say so rather than fix it silently.
 
 If the project has no tests at all, pick the standard framework for the language and stack, keep the setup minimal, add one command to run the tests, and tell the user what you chose.
+
+## 1b. Ask where to run the tests
+
+Before running anything, ask the user where the tests should run, because the answer changes what can be tested and what is safe to do:
+
+- **Locally**: on this machine, with local services (a local database, containers, fakes). Fast and safe to reset; good for unit and most integration tests. If the project has a local container stack, the `local-env` skill covers starting, resetting and checking it.
+- **A dev or test environment**: a shared dev, test, staging or preview server, a remote container, or CI. Closer to the real system; needed when tests depend on services, data or config that only exist there.
+
+Offer the two options in one short question, with your recommendation based on what you saw in step 1 (for example, "local: there's a docker-compose with a test database"). Skip the question only when the answer is already known: the user said it earlier, the project's docs or agent rules say where tests run, or the task is pure logic with no outside dependencies, where local is the only sensible choice; then state where you're running them.
+
+If they choose a dev environment:
+
+- Ask how to reach it (URL, command, CI job) and which data the tests may use, unless the project docs already say.
+- Treat it as shared: use your own test data, don't wipe or reset shared data, and clean up what you create. Ask before anything destructive or slow (load tests, migrations, bulk data).
+- Never run tests against production, even if asked to "just check quickly"; point to a dev or staging environment instead.
+- Don't put real credentials into tests or test files; use the environment's test accounts or secrets from its config.
+
+If the chosen place isn't available (no local database, environment down, no access), say so and ask whether to set it up, switch, or write the tests now and run them later. Don't report tests as passing if they never ran.
 
 ## 2. Decide what to test
 
@@ -92,6 +110,7 @@ Run the new tests and the full existing suite. Report:
 
 - what behaviors you covered, and at which level
 - what you deliberately left uncovered and why
+- where they ran (locally or which environment)
 - the results, including any failures that existed before you started
 - anything you could not run (for example, tests that need a service you don't have)
 
