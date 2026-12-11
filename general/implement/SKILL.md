@@ -31,6 +31,10 @@ If the argument matches nothing or several tasks, list the candidates and ask.
 - **The plan is wrong, or a task contradicts a decision:** stop. Do not work around it. Record the change with `decisions` and update the plan and tasks, then continue.
 - **The task needs something outside scope** (a new dependency, a schema change, touching data or production): ask first.
 
+## Docs
+
+For a new feature, create `docs/features/<name>.md` from `feature-doc-template.md` (next to this file) before or with the first task, and keep it current as tasks finish. If a task changes behavior that a doc describes, update that doc in the same change (see "Docs" in AGENTS.md).
+
 ## When the work is done
 
 Offer `review-checklist` on the whole change, then `commit-hygiene`. Do not commit unless asked. If a handoff note exists, update it (`handoff-notes`).
