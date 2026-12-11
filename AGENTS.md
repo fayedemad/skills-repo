@@ -18,6 +18,17 @@ Skills name files like `idea-*.md`, `plan-*.md`, `tasks-*.md`, `DECISIONS.md` an
 - Before creating one of these files, check that the project does not already keep it under another name. If unsure, ask where it should go and what to call it.
 - Once the user answers, use that name and place for the rest of the work, and note it in the handoff note so the next session doesn't ask again. If they want it to apply from now on, add it to the project's AGENTS.md.
 
+## Command output
+
+Keep large command output out of the conversation, but never at the cost of missing what matters.
+
+- Normal commands run as normal. Shrink only when you expect over about 100 lines you will not need again.
+- Search with the Grep tool (ripgrep) with a glob and a limit. Start with file names only, then read the hits you need.
+- Tests, builds, lint: run once with output saved to a file (`cmd > out.txt 2>&1; echo exit=$?`). Then look at the exit code, the totals line, and the failures with a few lines of context. Do not rerun just to see more: read the saved file.
+- Git: `git diff --stat` and `git log --oneline -n 20` first, then the specific file or commit.
+- Fall back to the full output whenever the filtered view does not explain the result, looks inconsistent, or shows no failures but the exit code is not 0. Never report "passing" from a filter alone: confirm the exit code and the totals.
+- Do not shrink output that is the task itself (a diff under review, code you are about to edit).
+
 ## Finishing work
 
 - Do not say work is done, fixed or working until you have run the checks that prove it (tests, build, or the app itself).

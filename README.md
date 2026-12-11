@@ -11,7 +11,6 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       planning/                turn a goal or approved spec into an ordered, checkable plan or task list
       guided-system-design/    step-by-step system design where the user decides
       decisions/               record decisions and keep plan, designs, diagrams and tasks in sync
-      lean-context/            keep context small in spec-driven work
       spec-review/             find gaps and contradictions in specs, designs, ideas and plans
       handoff-notes/           leave a short note for the next session
       ask-before-assuming/     ask only about decisions that are the user's
@@ -76,7 +75,6 @@ These apply at any point in a task:
 | When | Skill |
 |---|---|
 | The request is vague, could be read two ways, or touches data, production or anything hard to undo | ask-before-assuming |
-| The work is spec- or document-heavy and the context is getting big | lean-context |
 | You need to start, reset or add to the local stack, or test a new service locally | local-env |
 | A command or tool is missing, or the task would change the machine | install-missing-tool |
 | You are stopping, switching sessions, or the context is about to reset | handoff-notes (and read the note first at the start of the next session) |
@@ -84,3 +82,12 @@ These apply at any point in a task:
 ### Not covered yet
 
 Nothing here covers shipping after the PR (release, deploy, checking it after the deploy, rollback). Follow the project's own release process. After it ships, tick off the plan and set the handoff note to "done".
+
+### Command output rule (in AGENTS.md)
+
+AGENTS.md has a "Command output" block: save big test, build and git output to a file, read only the totals and failures, and fall back to the full output when that is not enough. It is an always-on rule, not a skill.
+
+- **Tested:** small fixture (369 lines of output, 8 runs). No measurable difference in tokens, same quality. The output was too small to show an effect. Results are kept locally, not in the repo.
+- **Estimated, not measured:** on a large project (about 1M lines, 400 tests) about 80-85% less command output in an output-heavy session, which is about 25-50% of the whole session context. In a light session, 0-5%.
+- **Cost:** about 250 tokens of always-loaded text.
+- **Not yet verified:** a large-output fixture (20k+ tokens), and whether the agent reruns unfiltered often enough to cancel the saving.
