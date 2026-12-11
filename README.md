@@ -36,3 +36,51 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
 Each skill is a folder with a `SKILL.md`. Tools that support the `SKILL.md` format can load the folder from their skills location. For any other tool, paste the file's contents into its instructions or reference it by path.
 
 For always-on rules, tools that read `AGENTS.md` pick it up from the repo root. A tool with its own file name can import it (Claude Code: put `@AGENTS.md` in `CLAUDE.md`).
+
+### How a skill gets used
+
+- **On its own:** the agent reads each skill's `description` and loads the skill when your request matches it. Saying "brainstorm", "make a plan", "review this", "commit" or "write tests" is usually enough.
+- **By name:** to be sure, name it: "use the planning skill", or `/planning` in tools that have slash commands.
+- **Handed on:** skills point to each other (planning → spec-review → write-tests → review-checklist). After one step, the agent can go on to the next. You can also ask for the next one yourself.
+
+Skills write their results to files so the work outlasts the session:
+
+| File | Written by | Read by |
+|---|---|---|
+| `idea-<name>.md` | brainstorming | planning, spec-review |
+| `plan-<name>.md` (steps as checkboxes) | planning | spec-review, write-tests, review-checklist |
+| `tasks-<name>.md` | planning (from an approved spec) | the person or agent doing the tasks |
+| `DECISIONS.md` | decisions | everything that cites a decision by id |
+| `HANDOFF.md` | handoff-notes | the next session, first |
+
+## Which skills for which task
+
+Pick the row that fits the work, and skip steps that don't apply. Small work needs fewer steps.
+
+| Task | Skills, in order |
+|---|---|
+| **New product or feature from scratch** (no clear idea yet) | brainstorming → planning → spec-review → write-tests + build → review-checklist → commit-hygiene |
+| **New feature** (you know what you want) | planning → spec-review (if big or risky) → write-tests + build → review-checklist → commit-hygiene |
+| **Enhancement to something that exists** | planning (short, in chat) → write-tests + build → review-checklist → commit-hygiene |
+| **Bug fix** | reproduce it (AGENTS.md rules) → write-tests (a test that fails because of the bug) → fix → review-checklist → commit-hygiene. Use planning for a bug that is large or touches many parts. |
+| **Refactor** | write-tests (safety net first) → planning (by-type points for refactoring) → change → review-checklist → commit-hygiene |
+| **Migration or upgrade** | planning (by-type points for migration) → spec-review → local-env (try it locally) → write-tests → review-checklist → commit-hygiene |
+| **System design / architecture** (you want to learn and decide) | guided-system-design → decisions → planning |
+| **Spec or requirements handed to you** | spec-review → planning (task backlog section) |
+| **Decision made or changed mid-work** | decisions (log it, then update the plan, designs, diagrams and tasks) |
+| **Review someone's code or a PR** | review-checklist |
+| **Small change** (a typo, a config value, a one-liner) | make it → check it → commit-hygiene. No plan needed. |
+
+These apply at any point in a task:
+
+| When | Skill |
+|---|---|
+| The request is vague, could be read two ways, or touches data, production or anything hard to undo | ask-before-assuming |
+| The work is spec- or document-heavy and the context is getting big | lean-context |
+| You need to start, reset or add to the local stack, or test a new service locally | local-env |
+| A command or tool is missing, or the task would change the machine | install-missing-tool |
+| You are stopping, switching sessions, or the context is about to reset | handoff-notes (and read the note first at the start of the next session) |
+
+### Not covered yet
+
+Nothing here covers shipping after the PR (release, deploy, checking it after the deploy, rollback). Follow the project's own release process. After it ships, tick off the plan and set the handoff note to "done".
