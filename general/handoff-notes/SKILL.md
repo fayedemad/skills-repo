@@ -15,7 +15,7 @@ A note written from memory goes stale. Run the checks first and write what they 
 - Read the existing note. Compare each line with what you just found. Fix or delete lines that are no longer true.
 
 ## 2. Write the note
-Put it in one file (for example HANDOFF.md or STATE.md), replacing the old note, not appending forever. Keep it under a page:
+Put it in one file (for example HANDOFF.md or STATE.md), replacing the old note, not appending forever. Look for an existing note first, under any name. If you can't find one and aren't sure there is none, ask the user for its name or folder before starting a new one. Keep it under a page:
 
 - **Goal:** one line on what the work is for.
 - **State of the repo:** branch, unpushed commits, uncommitted files, running services, which checks last passed.
@@ -23,7 +23,7 @@ Put it in one file (for example HANDOFF.md or STATE.md), replacing the old note,
 - **In progress:** what is half done, and the exact state it was left in.
 - **Known gaps:** what is untested, skipped or deviates from the plan, and why.
 - **Next:** the next steps in order, starting with the very next action.
-- **Decisions:** the key choices made, each with a one-line reason, or an id from the decision log.
+- **Decisions:** the key choices made, each with a one-line reason, or its id from the decision log (see `decisions`).
 - **Open questions:** what is waiting on the user or on information.
 - **Pointers:** files and commands the next session needs, with paths.
 

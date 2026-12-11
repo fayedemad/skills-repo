@@ -1,6 +1,6 @@
 ---
 name: planning
-description: Turn a goal into a solid, actionable plan before doing the work: pin down the real goal and what "done" means, gather the facts, weigh approaches, pick one, then lay out ordered steps with risks and checks. Use this whenever the user asks to plan, make a plan, map out, strategize, figure out how to approach, "think this through", "where do I start", or wants a roadmap, migration plan, project plan, launch plan, study plan or rollout plan, and whenever a task is big, risky, vague or touches many parts, even if the user never says the word "plan". Works for code and non-code goals alike.
+description: Turn a goal into a solid, actionable plan before doing the work: pin down the real goal and what "done" means, gather the facts, weigh approaches, pick one, then lay out ordered steps with risks and checks. Use this whenever the user asks to plan, make a plan, map out, strategize, figure out how to approach, "think this through", "where do I start", or wants a roadmap, migration plan, project plan, launch plan, study plan, rollout plan, task breakdown, backlog or tickets, and whenever a task is big, risky, vague or touches many parts, even if the user never says the word "plan". Works for code and non-code goals alike.
 ---
 
 # Planning
@@ -17,7 +17,7 @@ Restate the goal in one or two sentences, in terms of the outcome, not the activ
 - **Constraints**: deadline, budget, tech stack, things that must not change or break.
 - **Out of scope**: what this plan deliberately won't do. Naming it now prevents scope creep later.
 
-If an idea document from the `brainstorming` skill exists (an `idea-*.md` file), read it first: its concept, core features and riskiest assumptions are your starting goal, and its open questions should be answered or turned into early steps. If the user doesn't yet know what they want to do, only that they want to make something, use the `brainstorming` skill before planning.
+If an idea document from the `brainstorming` skill exists (an `idea-*.md` file by default; if you can't find one but the user mentions an idea, ask for its name or folder), read it first: its concept, core features and riskiest assumptions are your starting goal, and its open questions should be answered or turned into early steps. If the user doesn't yet know what they want to do, only that they want to make something, use the `brainstorming` skill before planning.
 
 If the goal is ambiguous in a way that changes the plan (two readings lead to different work), ask the user. Ask only about decisions that are really theirs; for anything with a sensible default, pick it and state the assumption so they can correct it.
 
@@ -120,9 +120,24 @@ Use this structure, trimming sections that don't apply to small tasks:
 
 For anything bigger than a quick task, write steps as Markdown checkboxes (`- [ ] 1. <step> — verify: <check>`) so progress can be ticked off in the file, and add a short `## Changes` section at the end (empty at first) to log changes to the plan.
 
+## From an approved spec: a task backlog
+
+When the input is already an approved spec, design or feature description and the user wants a task breakdown, backlog, tickets or "what do we build first", skip the approach phase (the spec already chose one) and turn the spec into tasks someone can pick up and finish without rereading everything.
+
+1. Read the spec and its decisions. If the user says it is approved, treat it as approved. If it clearly is not, say what is still unsettled.
+2. Find the gaps: missing behavior, unclear limits, undefined errors. A **blocking** gap changes which tasks exist or how they depend on each other (for example, whether login already exists). Ask about those in one short list. A **non-blocking** gap changes only a detail (a limit value, a status code). Don't stop for these: pick a sensible default, write it into the task as an assumption, and list it under open questions. The user needs a plan they can react to, not a questionnaire.
+3. Split the work into tasks that each change one thing and can be checked on their own. If a task needs "and" in its title, split it.
+4. Give each task a short title and an id, the spec section it comes from, acceptance criteria that can be checked (a command, a request, a visible result), and its dependencies.
+5. Order by dependency, then by risk: put uncertain or foundational work early. Mark the first task that gives a rough working end-to-end slice.
+6. Map every spec requirement to at least one task. Say which ones don't map to any task, and why.
+
+Tasks may have nested checkboxes for subtasks; `implement` ticks them in order.
+
+Write it as one tasks file with a table of contents (`tasks-<short-name>.md`, saved like the plan below). Keep tasks short and link to the spec rather than copying it.
+
 ## Save the plan
 
-Save the plan as a file so it outlives the conversation: `plan-<short-name>.md` in the current project or working folder, next to the idea document if one exists (under `docs/` if that folder exists). Use the same short name as the idea document (`idea-habit-tracker.md` → `plan-habit-tracker.md`) so the pair is easy to find. If the user asked for a different place or format, use that. For a small task planned in chat, offer to save it rather than doing so automatically.
+Save the plan as a file so it outlives the conversation: `plan-<short-name>.md` in the current project or working folder, next to the idea document if one exists (under `docs/` if that folder exists). Use the same short name as the idea document (`idea-habit-tracker.md` → `plan-habit-tracker.md`) so the pair is easy to find. If the user asked for a different place or format, use that. If the project already keeps plans under another name or folder, follow that; if you can't tell, ask before saving. For a small task planned in chat, offer to save it rather than doing so automatically.
 
 Tell the user where the file is, and summarise the plan in a few lines rather than pasting it all again.
 
@@ -141,4 +156,4 @@ A plan is a tool, not a contract: changing it when you learn something is the po
 - Before presenting a large or risky plan, review it with `spec-review` (its plan checks) and fix what it finds.
 - When a step involves writing tests, follow `write-tests`; its finish step ticks the plan's checkbox once tests pass.
 - When a step or milestone is done, review the change with `review-checklist`, which checks it against this plan's step and scope.
-- If the user wants the steps turned into a detailed task backlog or tickets, `spec-to-tasks` goes deeper on that.
+- When a choice is made while planning, or a decision changes mid-plan, record it and sync the other documents with `decisions`.

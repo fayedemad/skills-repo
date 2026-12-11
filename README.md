@@ -8,18 +8,16 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
 
     general/               skills that work for any project
       brainstorming/           go from a blank page to one chosen idea, written up as an idea doc
-      planning/                turn a goal into an ordered, checkable plan saved as a plan doc
+      planning/                turn a goal or approved spec into an ordered, checkable plan or task list
       guided-system-design/    step-by-step system design where the user decides
-      design-package-sync/     keep plan, UI designs, diagrams and tasks consistent
-      lean-context/            keep context small in spec-driven work
-      decision-log/            record decisions, reasons and what they affect
-      spec-to-tasks/           turn an approved spec into small verifiable tasks
+      decisions/               record decisions and keep plan, designs, diagrams and tasks in sync
       spec-review/             find gaps and contradictions in specs, designs, ideas and plans
       handoff-notes/           leave a short note for the next session
       ask-before-assuming/     ask only about decisions that are the user's
       commit-hygiene/          small focused commits and clear messages
       review-checklist/        review code changes for bugs and risks
       write-tests/             tests that fail when the code is wrong
+      implement/               build from the plan one task at a time, check and tick each (/implement [task|next|all])
       local-env/               run, reset, verify and extend a local container stack
       install-missing-tool/    detect the system, ask, install and verify a missing tool
     specific/              skills tied to one setup, one folder per setup
@@ -38,3 +36,59 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
 Each skill is a folder with a `SKILL.md`. Tools that support the `SKILL.md` format can load the folder from their skills location. For any other tool, paste the file's contents into its instructions or reference it by path.
 
 For always-on rules, tools that read `AGENTS.md` pick it up from the repo root. A tool with its own file name can import it (Claude Code: put `@AGENTS.md` in `CLAUDE.md`).
+
+### How a skill gets used
+
+- **On its own:** the agent reads each skill's `description` and loads the skill when your request matches it. Saying "brainstorm", "make a plan", "review this", "commit" or "write tests" is usually enough.
+- **By name:** to be sure, name it: "use the planning skill", or `/planning` in tools that have slash commands.
+- **Handed on:** skills point to each other (planning → spec-review → write-tests → review-checklist). After one step, the agent can go on to the next. You can also ask for the next one yourself.
+
+Skills write their results to files so the work outlasts the session. The names below are defaults. If a project uses other names or folders, the agent follows them. If it can't find a file, it asks you for the name, a pattern such as `docs/plans/*.md`, or the folder (see "Finding project files" in `AGENTS.md`).
+
+| File | Written by | Read by |
+|---|---|---|
+| `idea-<name>.md` | brainstorming | planning, spec-review |
+| `plan-<name>.md` (steps as checkboxes) | planning | spec-review, write-tests, review-checklist |
+| `tasks-<name>.md` | planning (from an approved spec) | the person or agent doing the tasks |
+| `DECISIONS.md` | decisions | everything that cites a decision by id |
+| `HANDOFF.md` | handoff-notes | the next session, first |
+
+## Which skills for which task
+
+Pick the row that fits the work, and skip steps that don't apply. Small work needs fewer steps.
+
+| Task | Skills, in order |
+|---|---|
+| **New product or feature from scratch** (no clear idea yet) | brainstorming → planning → spec-review → implement (with write-tests) → review-checklist → commit-hygiene |
+| **New feature** (you know what you want) | planning → spec-review (if big or risky) → implement (with write-tests) → review-checklist → commit-hygiene |
+| **Enhancement to something that exists** | planning (short, in chat) → implement (with write-tests) → review-checklist → commit-hygiene |
+| **Bug fix** | reproduce it (AGENTS.md rules) → write-tests (a test that fails because of the bug) → fix → review-checklist → commit-hygiene. Use planning for a bug that is large or touches many parts. |
+| **Refactor** | write-tests (safety net first) → planning (by-type points for refactoring) → change → review-checklist → commit-hygiene |
+| **Migration or upgrade** | planning (by-type points for migration) → spec-review → local-env (try it locally) → write-tests → review-checklist → commit-hygiene |
+| **System design / architecture** (you want to learn and decide) | guided-system-design → decisions → planning |
+| **Spec or requirements handed to you** | spec-review → planning (task backlog section) |
+| **Decision made or changed mid-work** | decisions (log it, then update the plan, designs, diagrams and tasks) |
+| **Review someone's code or a PR** | review-checklist |
+| **Small change** (a typo, a config value, a one-liner) | make it → check it → commit-hygiene. No plan needed. |
+
+These apply at any point in a task:
+
+| When | Skill |
+|---|---|
+| The request is vague, could be read two ways, or touches data, production or anything hard to undo | ask-before-assuming |
+| You need to start, reset or add to the local stack, or test a new service locally | local-env |
+| A command or tool is missing, or the task would change the machine | install-missing-tool |
+| You are stopping, switching sessions, or the context is about to reset | handoff-notes (and read the note first at the start of the next session) |
+
+### Not covered yet
+
+Nothing here covers shipping after the PR (release, deploy, checking it after the deploy, rollback). Follow the project's own release process. After it ships, tick off the plan and set the handoff note to "done".
+
+### Command output rule (in AGENTS.md)
+
+AGENTS.md has a "Command output" block: save big test, build and git output to a file, read only the totals and failures, and fall back to the full output when that is not enough. It is an always-on rule, not a skill.
+
+- **Tested:** small fixture (369 lines of output, 8 runs). No measurable difference in tokens, same quality. The output was too small to show an effect. Results are kept locally, not in the repo.
+- **Estimated, not measured:** on a large project (about 1M lines, 400 tests) about 80-85% less command output in an output-heavy session, which is about 25-50% of the whole session context. In a light session, 0-5%.
+- **Cost:** about 250 tokens of always-loaded text.
+- **Not yet verified:** a large-output fixture (20k+ tokens), and whether the agent reruns unfiltered often enough to cancel the saving.
