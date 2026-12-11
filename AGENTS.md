@@ -29,6 +29,11 @@ Keep large command output out of the conversation, but never at the cost of miss
 - Fall back to the full output whenever the filtered view does not explain the result, looks inconsistent, or shows no failures but the exit code is not 0. Never report "passing" from a filter alone: confirm the exit code and the totals.
 - Do not shrink output that is the task itself (a diff under review, code you are about to edit).
 
+## Docs
+
+- If a change alters behavior that a doc describes (setup steps, flags, config, endpoints, a feature's behavior), update that doc in the same change. Say which docs you checked. This includes usage docs and examples when a change alters how someone does a task.
+- A new feature gets one doc, `docs/features/<name>.md`, kept to about a page. Link to the spec and `DECISIONS.md` instead of copying them. Skip it for tiny changes.
+
 ## Finishing work
 
 - Do not say work is done, fixed or working until you have run the checks that prove it (tests, build, or the app itself).
