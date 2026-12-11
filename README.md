@@ -8,12 +8,10 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
 
     general/               skills that work for any project
       brainstorming/           go from a blank page to one chosen idea, written up as an idea doc
-      planning/                turn a goal into an ordered, checkable plan saved as a plan doc
+      planning/                turn a goal or approved spec into an ordered, checkable plan or task list
       guided-system-design/    step-by-step system design where the user decides
-      design-package-sync/     keep plan, UI designs, diagrams and tasks consistent
+      decisions/               record decisions and keep plan, designs, diagrams and tasks in sync
       lean-context/            keep context small in spec-driven work
-      decision-log/            record decisions, reasons and what they affect
-      spec-to-tasks/           turn an approved spec into small verifiable tasks
       spec-review/             find gaps and contradictions in specs, designs, ideas and plans
       handoff-notes/           leave a short note for the next session
       ask-before-assuming/     ask only about decisions that are the user's
