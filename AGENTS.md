@@ -9,6 +9,15 @@ Short rules that apply to every task. Longer procedures live in the skills under
 - Commit only when asked. Do not push or force-push unless asked.
 - For commit and PR practice, see `general/commit-hygiene`.
 
+## Finding project files
+
+Skills name files like `idea-*.md`, `plan-*.md`, `tasks-*.md`, `DECISIONS.md` and `HANDOFF.md`. These are defaults, not requirements. A project may use other names or folders.
+
+- To find a file, search for the default name first, then for likely variants: other names, other letter case, and folders such as `docs/`, `notes/`, `adr/` or `specs/`.
+- If nothing fits, or several files could be the one, ask the user for the file name, a pattern (for example `docs/plans/*.md`) or the folder to look in. Do not guess between candidates.
+- Before creating one of these files, check that the project does not already keep it under another name. If unsure, ask where it should go and what to call it.
+- Once the user answers, use that name and place for the rest of the work, and note it in the handoff note so the next session doesn't ask again. If they want it to apply from now on, add it to the project's AGENTS.md.
+
 ## Finishing work
 
 - Do not say work is done, fixed or working until you have run the checks that prove it (tests, build, or the app itself).

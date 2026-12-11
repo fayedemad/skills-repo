@@ -9,7 +9,7 @@ If nobody writes a decision down, it gets lost between sessions and argued again
 
 ## 1. Record it in one place
 
-Keep one log file in the project (for example DECISIONS.md). Create it if it is missing. Each decision is written there only. Plan docs, handoff notes and task lists cite its id and do not repeat it.
+Keep one log file in the project (for example DECISIONS.md). Look for an existing one first, under other names and folders too (`docs/`, `adr/`, a decisions section in the plan). If you can't find one, ask the user whether there is one and where, or where to create it. Each decision is written there only. Plan docs, handoff notes and task lists cite its id and do not repeat it.
 
     ### D-012 Use a queue between intake and processing
     Status: decided | proposed | superseded by D-020

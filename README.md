@@ -43,7 +43,7 @@ For always-on rules, tools that read `AGENTS.md` pick it up from the repo root. 
 - **By name:** to be sure, name it: "use the planning skill", or `/planning` in tools that have slash commands.
 - **Handed on:** skills point to each other (planning → spec-review → write-tests → review-checklist). After one step, the agent can go on to the next. You can also ask for the next one yourself.
 
-Skills write their results to files so the work outlasts the session:
+Skills write their results to files so the work outlasts the session. The names below are defaults. If a project uses other names or folders, the agent follows them. If it can't find a file, it asks you for the name, a pattern such as `docs/plans/*.md`, or the folder (see "Finding project files" in `AGENTS.md`).
 
 | File | Written by | Read by |
 |---|---|---|

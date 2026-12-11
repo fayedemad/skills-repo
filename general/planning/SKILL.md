@@ -17,7 +17,7 @@ Restate the goal in one or two sentences, in terms of the outcome, not the activ
 - **Constraints**: deadline, budget, tech stack, things that must not change or break.
 - **Out of scope**: what this plan deliberately won't do. Naming it now prevents scope creep later.
 
-If an idea document from the `brainstorming` skill exists (an `idea-*.md` file), read it first: its concept, core features and riskiest assumptions are your starting goal, and its open questions should be answered or turned into early steps. If the user doesn't yet know what they want to do, only that they want to make something, use the `brainstorming` skill before planning.
+If an idea document from the `brainstorming` skill exists (an `idea-*.md` file by default; if you can't find one but the user mentions an idea, ask for its name or folder), read it first: its concept, core features and riskiest assumptions are your starting goal, and its open questions should be answered or turned into early steps. If the user doesn't yet know what they want to do, only that they want to make something, use the `brainstorming` skill before planning.
 
 If the goal is ambiguous in a way that changes the plan (two readings lead to different work), ask the user. Ask only about decisions that are really theirs; for anything with a sensible default, pick it and state the assumption so they can correct it.
 
@@ -135,7 +135,7 @@ Write it as one tasks file with a table of contents (`tasks-<short-name>.md`, sa
 
 ## Save the plan
 
-Save the plan as a file so it outlives the conversation: `plan-<short-name>.md` in the current project or working folder, next to the idea document if one exists (under `docs/` if that folder exists). Use the same short name as the idea document (`idea-habit-tracker.md` → `plan-habit-tracker.md`) so the pair is easy to find. If the user asked for a different place or format, use that. For a small task planned in chat, offer to save it rather than doing so automatically.
+Save the plan as a file so it outlives the conversation: `plan-<short-name>.md` in the current project or working folder, next to the idea document if one exists (under `docs/` if that folder exists). Use the same short name as the idea document (`idea-habit-tracker.md` → `plan-habit-tracker.md`) so the pair is easy to find. If the user asked for a different place or format, use that. If the project already keeps plans under another name or folder, follow that; if you can't tell, ask before saving. For a small task planned in chat, offer to save it rather than doing so automatically.
 
 Tell the user where the file is, and summarise the plan in a few lines rather than pasting it all again.
 

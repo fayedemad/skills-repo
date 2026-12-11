@@ -70,7 +70,7 @@ Be honest about weaknesses here. A concept that only lists strengths isn't ready
 
 ## Phase 6: Write the idea document
 
-Always finish by writing the document; a brainstorm that lives only in chat gets lost. Write it as a Markdown file in the current project or working folder, named `idea-<short-name>.md` (put it under `docs/` if that folder exists). If the user asked for a different format or place, use that instead. Use this structure:
+Always finish by writing the document; a brainstorm that lives only in chat gets lost. Write it as a Markdown file in the current project or working folder, named `idea-<short-name>.md` (put it under `docs/` if that folder exists). If the user asked for a different format or place, use that instead. If the project already keeps idea or spec documents under another name or folder, follow that; if you can't tell, ask before saving. Use this structure:
 
 ```markdown
 # <Idea name>
