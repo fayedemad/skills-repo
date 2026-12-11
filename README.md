@@ -17,6 +17,7 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       commit-hygiene/          small focused commits and clear messages
       review-checklist/        review code changes for bugs and risks
       write-tests/             tests that fail when the code is wrong
+      implement/               build from the plan one task at a time, check and tick each (/implement [task|next|all])
       local-env/               run, reset, verify and extend a local container stack
       install-missing-tool/    detect the system, ask, install and verify a missing tool
     specific/              skills tied to one setup, one folder per setup
@@ -58,9 +59,9 @@ Pick the row that fits the work, and skip steps that don't apply. Small work nee
 
 | Task | Skills, in order |
 |---|---|
-| **New product or feature from scratch** (no clear idea yet) | brainstorming → planning → spec-review → write-tests + build → review-checklist → commit-hygiene |
-| **New feature** (you know what you want) | planning → spec-review (if big or risky) → write-tests + build → review-checklist → commit-hygiene |
-| **Enhancement to something that exists** | planning (short, in chat) → write-tests + build → review-checklist → commit-hygiene |
+| **New product or feature from scratch** (no clear idea yet) | brainstorming → planning → spec-review → implement (with write-tests) → review-checklist → commit-hygiene |
+| **New feature** (you know what you want) | planning → spec-review (if big or risky) → implement (with write-tests) → review-checklist → commit-hygiene |
+| **Enhancement to something that exists** | planning (short, in chat) → implement (with write-tests) → review-checklist → commit-hygiene |
 | **Bug fix** | reproduce it (AGENTS.md rules) → write-tests (a test that fails because of the bug) → fix → review-checklist → commit-hygiene. Use planning for a bug that is large or touches many parts. |
 | **Refactor** | write-tests (safety net first) → planning (by-type points for refactoring) → change → review-checklist → commit-hygiene |
 | **Migration or upgrade** | planning (by-type points for migration) → spec-review → local-env (try it locally) → write-tests → review-checklist → commit-hygiene |

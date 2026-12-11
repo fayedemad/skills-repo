@@ -131,6 +131,8 @@ When the input is already an approved spec, design or feature description and th
 5. Order by dependency, then by risk: put uncertain or foundational work early. Mark the first task that gives a rough working end-to-end slice.
 6. Map every spec requirement to at least one task. Say which ones don't map to any task, and why.
 
+Tasks may have nested checkboxes for subtasks; `implement` ticks them in order.
+
 Write it as one tasks file with a table of contents (`tasks-<short-name>.md`, saved like the plan below). Keep tasks short and link to the spec rather than copying it.
 
 ## Save the plan
