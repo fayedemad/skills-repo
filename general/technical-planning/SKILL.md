@@ -1,6 +1,6 @@
 ---
 name: technical-planning
-description: Plan any change to software before building it: decide how it is built (requirements, scale, architecture, stack, data model, interfaces, code design) to the depth the work needs, then lay out ordered, verifiable build steps. Use this whenever the user wants to plan, design or think through a new app, system or service, a new feature or update, a refactor, a migration or upgrade, or a large or unclear bug, and whenever a code task is big, risky, vague or touches many parts, even if they never say "plan" or "design". Also use it to turn an idea document from brainstorming into a build plan. For goals that are not about code, use the planning skill instead.
+description: Plan any change to software before building it: decide how it is built (requirements, scale, architecture, stack, data model, interfaces, code design) to the depth the work needs, guiding the user through each key decision rather than deciding alone, then lay out ordered, verifiable build steps. Use this whenever the user wants to plan, design or think through a new app, system or service, a new feature or update, a refactor, a migration or upgrade, or a large or unclear bug, and whenever a code task is big, risky, vague or touches many parts, even if they never say "plan" or "design". Also use it to turn an idea document from brainstorming into a build plan. For goals that are not about code, use the planning skill instead.
 ---
 
 # Technical planning
@@ -64,7 +64,35 @@ For a feature also cover: edge cases, errors, empty states, permissions, and whe
 
 For a refactor, describe the target structure and what gets better (what becomes easier to change or test). Behavior must not change; feature ideas found along the way go to follow-ups.
 
-**Check in before writing the build plan.** Show the user the key decisions (architecture, stack, data model, anything hard to change later) with your recommendation, and ask them to confirm or change them. Every step depends on these, so a disagreement found now costs one message. Keep it short and easy to answer. Skip the check-in only for slim designs with one obviously right answer, or when the user already decided or told you to go ahead.
+### Decide with the user, not for them
+
+The user owns the design; your job is to guide it like a senior engineer would: bring the facts, the options and a recommendation, then let them decide. There are three ways to do this. **The user picks the mode.**
+
+**Pick the mode.** For a new system, ask at the start of Phase 3 in one short question, unless the user already said how they want to work: "Guided (we decide one question at a time) or draft (I write the full design with the trade-offs for every decision, and you review it)?" For slim designs (features, refactors, migrations), default to quick mode and say so; the user can ask for another. The user can switch modes at any point ("just draft the rest", "let's go through this part one by one"); switch, and say what that means for what's already written.
+
+**Guided mode: one question at a time.** Best when the user wants to learn, or has strong opinions. Don't write the design ahead of the answers. Walk through the sections above in order, one decision at a time:
+
+1. State the decision and why it matters ("the search engine decides how ranking, Arabic text and scaling work").
+2. Give the facts and numbers that bear on it, from Phase 1 and 2.
+3. Give two or three genuine options, each with its main strength and main cost.
+4. Recommend one and say why, in terms of this project's requirements, not general popularity.
+5. Stop and let the user decide. Ask at most two or three closely related decisions per turn, each easy to answer.
+
+A section like architecture or data model is not one decision but several. Never present a finished diagram or schema for approval in this mode: every box or table carries a choice the user hasn't made, and "confirm or change" on a full picture is deciding for them. Break the section into its questions first (how the system is split into parts, how data flows between them, where each kind of data is stored and for how long, how parts talk to each other, what happens when a part fails), list them briefly so the user sees the road ahead, ask them in that order, and draw the diagram only from the answers. Nothing goes into the plan file as design until the user has decided it.
+
+**Draft mode: full design, then review.** Best when the user wants speed or a complete picture first. Write every section of the design, but make every choice visible and reviewable rather than baked in:
+
+- Each decision appears in the decisions table with its alternatives, the main trade-off of each, your pick and why, and status "proposed".
+- Diagrams and schemas mark which boxes or tables depend on which proposed decision (for example, "Redis (D8)").
+- Nothing is marked "decided" until the user has reviewed it.
+
+Then present the decisions for review, ordered by how hard they are to change later, and grouped so the user can accept many at once and discuss only the ones they question ("accept all except D8 and D11"). Point out the two or three decisions most worth their attention. A decision they question is then discussed as in guided mode.
+
+**Quick mode: single check-in.** For slim designs where most choices follow the existing system. Write the design, then show only the decisions that are hard to change later, with your recommendation, and ask the user to confirm or change them. Skip even this only when there is one obviously right answer, or the user already decided or told you to go ahead.
+
+**In every mode:** record each decision in the decisions table with its reason; when the user decides, set its status to "decided". If an answer conflicts with a requirement or an earlier decision, say so before recording it. If the user asks "why" or pushes back, explain or reconsider; that conversation is the point. Choices with an obvious default (pinned versions, env-based config) are stated as defaults in passing rather than asked; the user can still object. For a new system, start the plan file early (goal, quality requirements, decisions so far) and fill it in as decisions are made, so progress survives a new session.
+
+No build plan until the decisions it depends on are decided: every step rests on them, so a disagreement found now costs one message.
 
 ## Phase 4: Build plan
 
