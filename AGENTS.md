@@ -11,7 +11,7 @@ Short rules that apply to every task. Longer procedures live in the skills under
 
 ## Finding project files
 
-Skills name files like `idea-*.md`, `plan-*.md`, `tasks-*.md`, `DECISIONS.md` and `HANDOFF.md`. These are defaults, not requirements. A project may use other names or folders.
+Skills name files like `idea-*.md`, `tech-plan-*.md`, `plan-*.md`, `tasks-*.md`, `DECISIONS.md` and `HANDOFF.md`. These are defaults, not requirements. A project may use other names or folders.
 
 - To find a file, search for the default name first, then for likely variants: other names, other letter case, and folders such as `docs/`, `notes/`, `adr/` or `specs/`.
 - If nothing fits, or several files could be the one, ask the user for the file name, a pattern (for example `docs/plans/*.md`) or the folder to look in. Do not guess between candidates.
@@ -44,3 +44,16 @@ Keep large command output out of the conversation, but never at the cost of miss
 
 - Reproduce the problem and find the root cause before fixing. Do not add retries, catches or defaults only to hide an error.
 - If two fix attempts fail, stop and rethink the cause instead of trying a third patch.
+
+## Bash commands
+
+Prefer these over defaults when available. Fall back silently if missing.
+
+- **Search content:** `rg` over `grep`
+- **Find files:** `fd` over `find`
+- **Never** use `find -exec` or `xargs` chains when `fd -x` or `rg -l | xargs` would be clearer. Prefer readable pipelines.
+- **Structural/AST search:** `ast-grep` (`sg`) for refactors and pattern-based code search, especially in TS/TSX
+- **JSON:** `jq` for any parsing, filtering, or transformation in pipelines
+- **YAML/TOML:** `yq`
+- **GitHub operations:** `gh` for PRs, issues, reviews, CI status, and releases. Do not scrape github.com or hit the REST API directly when `gh` can do it.
+- **Benchmarking:** `hyperfine` when comparing command performance

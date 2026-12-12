@@ -11,7 +11,7 @@ Scale the effort to the change: a small fix gets a quick, focused pass; a large 
 
 ## 1. Know what the change is for
 
-You can't judge correctness without the intent. Find it in the request, ticket, PR description, commit messages, or a `plan-*.md` / `idea-*.md` / spec file if one exists (if the user mentions one you can't find, ask for its name or folder). Write it down in one or two sentences. If the intent can't be found, say so and review against the most likely reading, stating that assumption.
+You can't judge correctness without the intent. Find it in the request, ticket, PR description, commit messages, or a `tech-plan-*.md` / `plan-*.md` / `idea-*.md` / spec file if one exists. Write it down in one or two sentences. If the intent can't be found, say so and review against the most likely reading, stating that assumption.
 
 When a plan exists, also check the change against it: does it do the step it claims to, meet that step's check, and stay inside the plan's scope?
 
