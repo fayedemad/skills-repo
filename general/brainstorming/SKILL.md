@@ -7,6 +7,8 @@ description: Take someone from a blank page or a rough hunch to one clear, chose
 
 The job is to end with one idea worth pursuing, understood well enough to plan, and written down. Brainstorming usually goes wrong in three ways: jumping to the first idea and polishing it, generating ideas for a problem nobody has, or ending in a pleasant conversation that leaves nothing behind. The phases below guard against each, and the final document makes sure the result outlives the chat.
 
+Stay on WHAT, not HOW. Brainstorming decides what to build, for whom and why; the `planning` skill decides how. Don't suggest or ask about the tech stack, languages, frameworks, databases, libraries, models, hosting or architecture here, not in chat and not in the document. The one exception is a technical choice that changes what users get or whether the idea is feasible at all (for example "live search is too slow for alerts, so the product needs a pre-built index"). Raise that as a product trade-off, not as a stack pick. If such a question comes up, note it under "Left for planning" in the document and move on.
+
 This is a conversation with the user, not a report you write alone. Their taste, context and constraints decide which idea wins, so check in at the points marked below. Keep each turn short and easy to answer: offer options to react to rather than open-ended questions.
 
 ## Phase 1: Understand the starting point
@@ -15,7 +17,7 @@ Find out what the user brings. Ask only what you can't infer, a few questions at
 
 - **Spark**: a problem they've noticed, an interest, a skill they want to use, a market, or just "something"?
 - **Who for**: themselves, a specific group, customers, a team?
-- **Constraints**: time, money, skills, tools, solo or team, hobby or business.
+- **Constraints**: time, money, skills, solo or team, hobby or business. Skills matter here only for judging feasibility, not for picking a stack.
 - **What success looks like** for them: learning, income, fun, solving their own pain, a portfolio piece.
 
 If they already have a specific idea, skip to Phase 4 and stress-test it, but still offer a quick round of alternatives in case something better is nearby.
@@ -91,7 +93,10 @@ Always finish by writing the document; a brainstorm that lives only in chat gets
 <the shortlist from Phase 4, one line each, and why the chosen idea won>
 
 ## Open questions
-<every question still unanswered: things the user must decide, things to research, things only real users can answer. Group them (Decisions / Research / Validate with users) and phrase each so it can actually be answered.>
+<every question still unanswered about WHAT to build: things the user must decide, things to research, things only real users can answer. Group them (Decisions / Research / Validate with users) and phrase each so it can actually be answered.>
+
+**Left for planning**
+<implementation questions that came up (stack, tools, models, hosting, architecture), listed without suggested answers. Omit this group if none came up.>
 
 ## Next step
 <the single most useful next action, usually testing the riskiest assumption or making a plan>
