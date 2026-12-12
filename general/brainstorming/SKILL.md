@@ -1,13 +1,13 @@
 ---
 name: brainstorming
-description: Take someone from a blank page or a rough hunch to one clear, chosen idea, then write it up as an idea document with the final concept and the open questions. Covers exploring the problem, generating many ideas, narrowing them down, and shaping the winner into a concept. Use this whenever the user wants ideas, says "brainstorm", "I want to build something but don't know what", "help me come up with", "what could I make", "is this idea any good", "help me shape this idea", or has a vague direction rather than a defined goal, even if they never say "brainstorm". Use it before the planning skill: brainstorming decides WHAT, planning decides HOW.
+description: Take someone from a blank page or a rough hunch to one clear, chosen idea, then write it up as an idea document with the final concept and the open questions. Covers exploring the problem, generating many ideas, narrowing them down, and shaping the winner into a concept. Use this whenever the user wants ideas, says "brainstorm", "I want to build something but don't know what", "help me come up with", "what could I make", "is this idea any good", "help me shape this idea", or has a vague direction rather than a defined goal, even if they never say "brainstorm". Use it before planning: brainstorming decides WHAT; technical-planning (for software) or planning (for anything else) decides HOW.
 ---
 
 # Brainstorming
 
 The job is to end with one idea worth pursuing, understood well enough to plan, and written down. Brainstorming usually goes wrong in three ways: jumping to the first idea and polishing it, generating ideas for a problem nobody has, or ending in a pleasant conversation that leaves nothing behind. The phases below guard against each, and the final document makes sure the result outlives the chat.
 
-Stay on WHAT, not HOW. Brainstorming decides what to build, for whom and why; the `planning` skill decides how. Don't suggest or ask about the tech stack, languages, frameworks, databases, libraries, models, hosting or architecture here, not in chat and not in the document. The one exception is a technical choice that changes what users get or whether the idea is feasible at all (for example "live search is too slow for alerts, so the product needs a pre-built index"). Raise that as a product trade-off, not as a stack pick. If such a question comes up, note it under "Left for planning" in the document and move on.
+Stay on WHAT, not HOW. Brainstorming decides what to build, for whom and why; the `technical-planning` skill decides how (or `planning`, if the idea isn't software). Don't suggest or ask about the tech stack, languages, frameworks, databases, libraries, models, hosting or architecture here, not in chat and not in the document. The one exception is a technical choice that changes what users get or whether the idea is feasible at all (for example "live search is too slow for alerts, so the product needs a pre-built index"). Raise that as a product trade-off, not as a stack pick. If such a question comes up, note it under "Left for planning" in the document and move on.
 
 This is a conversation with the user, not a report you write alone. Their taste, context and constraints decide which idea wins, so check in at the points marked below. Keep each turn short and easy to answer: offer options to react to rather than open-ended questions.
 
@@ -96,7 +96,7 @@ Always finish by writing the document; a brainstorm that lives only in chat gets
 <every question still unanswered about WHAT to build: things the user must decide, things to research, things only real users can answer. Group them (Decisions / Research / Validate with users) and phrase each so it can actually be answered.>
 
 **Left for planning**
-<implementation questions that came up (stack, tools, models, hosting, architecture), listed without suggested answers. Omit this group if none came up.>
+<implementation questions that came up (stack, tools, models, hosting, architecture), listed without suggested answers. Omit this group if none came up. `technical-planning` answers each of these in its design.>
 
 ## Next step
 <the single most useful next action, usually testing the riskiest assumption or making a plan>
@@ -104,4 +104,4 @@ Always finish by writing the document; a brainstorm that lives only in chat gets
 
 The open questions section matters as much as the idea itself: it is the honest list of what isn't known yet, and it is where planning or validation should start. Don't hide uncertainty to make the idea look finished.
 
-After writing it, tell the user where the file is, summarise the idea in two or three lines, and offer to move on to the `planning` skill to work out how to build it. If the user wants a second opinion on the idea first, `spec-review` has checks for idea documents.
+After writing it, tell the user where the file is, summarise the idea in two or three lines, and offer to move on to the `technical-planning` skill to design it and plan the build (or `planning`, if the idea isn't software). If the user wants a second opinion on the idea first, `spec-review` has checks for idea documents.

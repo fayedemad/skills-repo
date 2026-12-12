@@ -14,7 +14,7 @@ Different documents fail in different ways. Read the whole thing first, then ide
 - **Idea document** (e.g. `idea-*.md`): is the idea worth building and clear enough to plan?
 - **Spec / PRD / requirements**: is the behavior fully and testably described?
 - **Design / architecture**: will this structure work, at this scale, with these constraints?
-- **Plan** (e.g. `plan-*.md`): will these steps, in this order, actually reach "done"?
+- **Plan** (e.g. `plan-*.md`, or the build plan half of a `tech-plan-*.md`): will these steps, in this order, actually reach "done"? For a tech plan, also review its design half as a design: does every decision have a reason, does the depth fit the work type, and is every "Left for planning" question from the idea document answered?
 
 Also find the goal behind the document (its own summary, a linked idea or ticket, or the user). Every check below is ultimately against that goal.
 

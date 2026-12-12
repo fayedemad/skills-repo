@@ -6,7 +6,7 @@ argument-hint: "[task id or title | next | all]"
 
 # Implement
 
-Build from `plan-*.md` or `tasks-*.md` one task at a time, so the file always shows where the work stands. Find the file by the rules in AGENTS.md ("Finding project files"). If there is no plan and the work is more than a small change, offer `planning` first. For a one-line change, skip all of this and just make it and check it.
+Build from `tech-plan-*.md`, `plan-*.md` or `tasks-*.md` one task at a time, so the file always shows where the work stands. Find the file by the rules in AGENTS.md ("Finding project files"). If there is no plan and the work is more than a small change, offer `technical-planning` first. For a one-line change, skip all of this and just make it and check it.
 
 ## Pick the task
 

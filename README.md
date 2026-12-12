@@ -8,8 +8,9 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
 
     general/               skills that work for any project
       brainstorming/           go from a blank page to one chosen idea, written up as an idea doc
-      planning/                turn a goal or approved spec into an ordered, checkable plan or task list
-      guided-system-design/    step-by-step system design where the user decides
+      planning/                plan a goal that is not about code
+      technical-planning/      design a software change, then lay out ordered build steps
+      spec-to-tasks/           split an approved spec or tech plan into small tasks
       decisions/               record decisions and keep plan, designs, diagrams and tasks in sync
       spec-review/             find gaps and contradictions in specs, designs, ideas and plans
       handoff-notes/           leave a short note for the next session
@@ -20,6 +21,7 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       implement/               build from the plan one task at a time, check and tick each (/implement [task|next|all])
       local-env/               run, reset, verify and extend a local container stack
       install-missing-tool/    detect the system, ask, install and verify a missing tool
+    claude/                Claude-only rules, copied to ~/.claude/CLAUDE.md
     specific/              skills tied to one setup, one folder per setup
       <setup>/<skill-name>/SKILL.md
 
@@ -41,15 +43,16 @@ For always-on rules, tools that read `AGENTS.md` pick it up from the repo root. 
 
 - **On its own:** the agent reads each skill's `description` and loads the skill when your request matches it. Saying "brainstorm", "make a plan", "review this", "commit" or "write tests" is usually enough.
 - **By name:** to be sure, name it: "use the planning skill", or `/planning` in tools that have slash commands.
-- **Handed on:** skills point to each other (planning → spec-review → write-tests → review-checklist). After one step, the agent can go on to the next. You can also ask for the next one yourself.
+- **Handed on:** skills point to each other (technical-planning → spec-review → write-tests → review-checklist). After one step, the agent can go on to the next. You can also ask for the next one yourself.
 
 Skills write their results to files so the work outlasts the session. The names below are defaults. If a project uses other names or folders, the agent follows them. If it can't find a file, it asks you for the name, a pattern such as `docs/plans/*.md`, or the folder (see "Finding project files" in `AGENTS.md`).
 
 | File | Written by | Read by |
 |---|---|---|
-| `idea-<name>.md` | brainstorming | planning, spec-review |
-| `plan-<name>.md` (steps as checkboxes) | planning | spec-review, write-tests, review-checklist |
-| `tasks-<name>.md` | planning (from an approved spec) | the person or agent doing the tasks |
+| `idea-<name>.md` | brainstorming | technical-planning, planning, spec-review |
+| `tech-plan-<name>.md` (design and build steps) | technical-planning | spec-to-tasks, spec-review, implement, review-checklist |
+| `plan-<name>.md` (non-code goals) | planning | spec-review |
+| `tasks-<name>.md` | spec-to-tasks | implement, or the person doing the tasks |
 | `DECISIONS.md` | decisions | everything that cites a decision by id |
 | `HANDOFF.md` | handoff-notes | the next session, first |
 
@@ -59,14 +62,15 @@ Pick the row that fits the work, and skip steps that don't apply. Small work nee
 
 | Task | Skills, in order |
 |---|---|
-| **New product or feature from scratch** (no clear idea yet) | brainstorming → planning → spec-review → implement (with write-tests) → review-checklist → commit-hygiene |
-| **New feature** (you know what you want) | planning → spec-review (if big or risky) → implement (with write-tests) → review-checklist → commit-hygiene |
-| **Enhancement to something that exists** | planning (short, in chat) → implement (with write-tests) → review-checklist → commit-hygiene |
-| **Bug fix** | reproduce it (AGENTS.md rules) → write-tests (a test that fails because of the bug) → fix → review-checklist → commit-hygiene. Use planning for a bug that is large or touches many parts. |
-| **Refactor** | write-tests (safety net first) → planning (by-type points for refactoring) → change → review-checklist → commit-hygiene |
-| **Migration or upgrade** | planning (by-type points for migration) → spec-review → local-env (try it locally) → write-tests → review-checklist → commit-hygiene |
-| **System design / architecture** (you want to learn and decide) | guided-system-design → decisions → planning |
-| **Spec or requirements handed to you** | spec-review → planning (task backlog section) |
+| **New product or feature from scratch** (no clear idea yet) | brainstorming → technical-planning → spec-review → implement (with write-tests) → review-checklist → commit-hygiene |
+| **New feature** (you know what you want) | technical-planning → spec-review (if big or risky) → implement (with write-tests) → review-checklist → commit-hygiene |
+| **Enhancement to something that exists** | technical-planning (short, in chat) → implement (with write-tests) → review-checklist → commit-hygiene |
+| **Bug fix** | reproduce it (AGENTS.md rules) → write-tests (a test that fails because of the bug) → fix → review-checklist → commit-hygiene. Use technical-planning for a bug that is large or touches many parts. |
+| **Refactor** | write-tests (safety net first) → technical-planning (by-type points for refactoring) → change → review-checklist → commit-hygiene |
+| **Migration or upgrade** | technical-planning (by-type points for migration) → spec-review → local-env (try it locally) → write-tests → review-checklist → commit-hygiene |
+| **System design / architecture** | technical-planning → decisions |
+| **Spec or requirements handed to you** | spec-review → technical-planning → spec-to-tasks (if you want tickets) |
+| **Goal that is not about code** | planning |
 | **Decision made or changed mid-work** | decisions (log it, then update the plan, designs, diagrams and tasks) |
 | **Review someone's code or a PR** | review-checklist |
 | **Small change** (a typo, a config value, a one-liner) | make it → check it → commit-hygiene. No plan needed. |
