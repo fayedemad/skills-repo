@@ -51,7 +51,7 @@ Break the chosen approach into ordered steps. Each step should be:
 
 Mark steps that can run in parallel, and steps that are hard to reverse (payments, signed agreements, public announcements, deletions) so they get extra care.
 
-If there are more than about ten steps, group them into milestones, each of which leaves things in a working, shippable or at least stable state.
+If there are more than about ten steps, group them into milestones, each of which leaves things in a working, shippable or at least stable state and has a one-line outcome you can point to. A milestone is a heading, not a task.
 
 ## Phase 5: Risks and checks
 

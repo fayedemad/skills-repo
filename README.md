@@ -54,8 +54,8 @@ Skills write their results to files under `docs/`, so the work outlasts the sess
 | `docs/plans/plan-<name>.md` (non-code goals) | planning | spec-review |
 | `docs/design/design-<name>.md` (one document, high to low level; for small work the design stays in the plan) | technical-planning | spec-to-tasks, spec-review, implement |
 | `docs/tasks/tasks-<name>.md` | spec-to-tasks | implement, or the person doing the tasks |
-| `docs/features/<name>.md` | implement | anyone using or changing the feature |
-| `docs/DECISIONS.md` | decisions | everything that cites a decision by id |
+| `docs/features/<name>.md` (how to use, run, configure and test it) | implement | anyone using or operating the feature |
+| `docs/adr/NNNN-<title>.md` (one decision per file) and `docs/adr/README.md` (index) | decisions | everything that cites a decision by id |
 | `docs/HANDOFF.md` | handoff-notes | the next session, first |
 
 A change has one plan, with other approaches compared inside it. Two plans exist only when both approaches are built and tried; the loser is marked superseded, not deleted (see "One plan per change" in `AGENTS.md`).

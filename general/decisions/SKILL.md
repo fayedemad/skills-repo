@@ -1,6 +1,6 @@
 ---
 name: decisions
-description: Use when a choice is made or changed in design or implementation work, to record what was decided and why in one decision log, and to update every part of the design package (plan doc, UI designs, diagrams, task list) that the decision touches. Use it whenever the user says "we decided", "let's go with", "record this", "write down the decision", "change that to", "is everything in sync?", or reports the outcome of a meeting or discussion.
+description: Use when a choice is made or changed in design or implementation work, to record what was decided and why as one decision record per decision, and to update every part of the design package (plan doc, UI designs, diagrams, task list) that the decision touches. Use it whenever the user says "we decided", "let's go with", "record this", "write down the decision", "change that to", "is everything in sync?", or reports the outcome of a meeting or discussion.
 ---
 
 # Decisions
@@ -9,25 +9,28 @@ If nobody writes a decision down, it gets lost between sessions and argued again
 
 ## 1. Record it in one place
 
-Keep one log file in the project: `docs/DECISIONS.md` by default (see "Project docs" in AGENTS.md). Look for an existing one first, under other names and folders too (the project root, `adr/`, a decisions section in the plan). If there is none, create it at the default place. If several files could be the log, ask which one it is. Each decision is written there only. Plan docs, handoff notes and task lists cite its id and do not repeat it.
+One decision, one file: `docs/adr/NNNN-<short-title>.md`, numbered 0001, 0002 and so on (see "Project docs" in AGENTS.md). Next to them keep an index, `docs/adr/README.md`, with one line per decision, for example `- [0004](0004-auth-jwt.md) Auth: JWT bearer token (decided)`. Read the index to find a decision and open only the files you need, so a long history stays cheap. Add the new line to the index in the same turn.
 
-    ### D-012 Use a queue between intake and processing
-    Status: decided | proposed | superseded by D-020
+Look for an existing log first, under other names and folders too (a `DECISIONS.md`, `adr/`, `docs/decisions/`, a decisions section in the plan). A project that already has one keeps it; offer once to move it into `docs/adr/` and do not move it without a yes. If there is none, create `docs/adr/` at the default place. If several places could be the log, ask which one it is. Each decision is written in its own file only. Plans, designs, handoff notes and task lists cite its id (`ADR-0004`) and do not repeat it.
+
+    # ADR-0012 Use a queue between intake and processing
+    Status: decided | proposed | superseded by ADR-0020
     Date: 2026-01-15
     Options: direct call (simple, blocks intake); queue (decouples, one more part); batch job (cheap, slow)
     Choice: queue
     Why: intake must stay fast when processing is slow
     Affects: intake API, worker, retry policy
+    Supersedes: ADR-0009 (only when it replaces one)
 
 Rules:
 
 1. Log a decision when it is made, not later. If the user decides in conversation, write it down in the same turn.
 2. Give the reason in one line. Without a reason, nobody can fairly reconsider the decision later.
 3. Record who decided. A proposal of yours stays "proposed" until the user confirms it.
-4. Do not change past entries. To change a decision, add a new entry and mark the old one "superseded by D-xxx".
-5. Check the log before suggesting something. If it was already decided or rejected, say so and give the id.
-6. Keep entries short. The log holds the outcome. The discussion belongs somewhere else.
-7. If the project already keeps decisions somewhere else (an ADR folder, a decisions table in the plan), use that instead of starting a second log.
+4. Do not rewrite a past decision. To change one, add a new file and mark the old one "superseded by ADR-xxxx" in its Status line and in the index. The Status line is the only thing you edit in an old file.
+5. Check the index before suggesting something. If it was already decided or rejected, say so and give the id.
+6. Keep each file short, under about 25 lines. It holds the outcome. The discussion belongs somewhere else.
+7. If the project already keeps decisions somewhere else (a `DECISIONS.md`, an ADR folder with its own numbering, a decisions table in the plan), use that instead of starting a second log.
 
 ## 2. When a decision changes, sync what depends on it
 
