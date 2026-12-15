@@ -23,6 +23,8 @@ Skills save their documents in one layout, so every project looks the same and a
 | `<name>.md` (usage and operation doc) | `docs/features/` | implement |
 | `NNNN-<title>.md` (one decision per file) | `docs/adr/` | decisions |
 | `README.md` (index: one line per decision) | `docs/adr/` | decisions |
+| `NNNN-<topic>.md` (one lesson per file) | `docs/lessons/` | teachme |
+| `README.md` (index: one line per lesson) | `docs/lessons/` | teachme |
 | `HANDOFF.md` | `docs/` | handoff-notes |
 
 ### Saving

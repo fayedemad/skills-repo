@@ -21,6 +21,7 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       implement/               build from the plan one task at a time, check and tick each (/implement [task|next|all])
       local-env/               run, reset, verify and extend a local container stack
       install-missing-tool/    detect the system, ask, install and verify a missing tool
+      teachme/                 teach a concept as a saved lesson, researched when not in the chat or project (/teachme <topic>)
     claude/                Claude-only rules, copied to ~/.claude/CLAUDE.md
     specific/              skills tied to one setup, one folder per setup
       <setup>/<skill-name>/SKILL.md
@@ -56,6 +57,7 @@ Skills write their results to files under `docs/`, so the work outlasts the sess
 | `docs/tasks/tasks-<name>.md` | spec-to-tasks | implement, or the person doing the tasks |
 | `docs/features/<name>.md` (how to use, run, configure and test it) | implement | anyone using or operating the feature |
 | `docs/adr/NNNN-<title>.md` (one decision per file) and `docs/adr/README.md` (index) | decisions | everything that cites a decision by id |
+| `docs/lessons/NNNN-<topic>.md` and `docs/lessons/README.md` (index) | teachme | the user, to learn and review |
 | `docs/HANDOFF.md` | handoff-notes | the next session, first |
 
 A change has one plan, with other approaches compared inside it. Two plans exist only when both approaches are built and tried; the loser is marked superseded, not deleted (see "One plan per change" in `AGENTS.md`).
@@ -86,6 +88,7 @@ These apply at any point in a task:
 | The request is vague, could be read two ways, or touches data, production or anything hard to undo | ask-before-assuming |
 | You need to start, reset or add to the local stack, or test a new service locally | local-env |
 | A command or tool is missing, or the task would change the machine | install-missing-tool |
+| You want to learn a concept, pattern or decision ("teach me ...") | teachme |
 | You are stopping, switching sessions, or the context is about to reset | handoff-notes (and read the note first at the start of the next session) |
 
 ### Not covered yet
