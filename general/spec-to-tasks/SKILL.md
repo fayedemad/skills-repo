@@ -9,7 +9,7 @@ Turn a spec or tech plan into tasks someone can pick up and finish without rerea
 
 Where it fits: `brainstorming` decides what to build, `technical-planning` decides how and in what order, and this skill breaks that order into tickets. It is optional: for a solo project, the checkboxes in a tech plan are often enough. Use it when the work is shared, tracked in an issue tracker, or a plan step is too big to do in one sitting.
 
-If the input is a `tech-plan-*.md`, its design sections (in the plan, or in the `docs/design/design-<name>.md` it links to) are the spec and its build plan steps are the starting order: split each step into tasks, keep its milestone grouping and its ⚠, ∥ and ★ marks, and link each task to its step. Don't reopen decisions in the decision log (`docs/DECISIONS.md`); if one looks wrong, say so and suggest updating the plan first.
+If the input is a `tech-plan-*.md`, its design sections (in the plan, or in the `docs/design/design-<name>.md` it links to) are the spec and its build plan steps are the starting order: split each step into tasks, keep its milestone grouping and its ⚠, ∥ and ★ marks, and link each task to its step. A milestone stays a heading with its one-line demo outcome; it is not a task. Don't reopen decisions in the decision records (`docs/adr/`); if one looks wrong, say so and suggest updating the plan first.
 
 ## Steps
 
@@ -19,11 +19,11 @@ If the input is a `tech-plan-*.md`, its design sections (in the plan, or in the 
 4. Give each task:
    - a short title and an id
    - the spec section it comes from
-   - acceptance criteria that can be checked (a command, a request, a visible result)
+   - acceptance criteria that can be checked (a command, a request, a visible result). Once a tasks file exists, these are the only task-level criteria: the plan step keeps a one-line verify and points here, and a step's tasks together must cover that verify
    - dependencies on other tasks
 5. Order by dependency, then by risk: put the uncertain or foundational work early.
 6. Mark the first task that gives a working end-to-end slice, even if rough.
 
 ## Output
 
-One tasks file, `tasks-<short-name>.md` in `docs/tasks/` (the default layout in "Project docs" in AGENTS.md), using the same short name as the plan or spec it comes from, with a table of contents. Keep tasks short; link to the spec instead of copying it. Every spec requirement should map to at least one task. Say which ones do not, and why.
+One tasks file, `tasks-<short-name>.md` in `docs/tasks/` (the default layout in "Project docs" in AGENTS.md), using the same short name as the plan or spec it comes from, with a table of contents. Keep tasks short; link to the spec instead of copying it. Group tasks under their milestone headings, each with its demo outcome. Every spec requirement should map to at least one task. Say which ones do not, and why. Tick the tasks as they pass; tick the plan step when all its tasks are ticked.

@@ -57,7 +57,7 @@ Write only the sections the work type needs (see the table). For a feature, writ
    - **Components**: a diagram, and for each component its responsibility, what it may call, and where its state lives.
    - **How components talk**: a table with one row per link: from, to, how (function call, HTTP, queue, file), sync or async, what data is passed, and what happens if the other side fails.
    - **Key flows**: numbered steps or a sequence diagram for the main success path and for the riskiest failure path. Not one per endpoint.
-3. **Stack**: for each real choice (language, framework, database, hosting, key libraries), give two or three genuine options with their main trade-off, recommend one, and say why. Prefer what the user already knows and what the project already uses unless there's a concrete reason not to. Record each choice in the decision log (`docs/DECISIONS.md`, see the `decisions` skill) with its options and reason. The design lists only what was chosen, with the decision id (for example "Express 5 (D-001)"), never the reasons.
+3. **Stack**: for each real choice (language, framework, database, hosting, key libraries), give two or three genuine options with their main trade-off, recommend one, and say why. Prefer what the user already knows and what the project already uses unless there's a concrete reason not to. Record each choice as a decision record (a file in `docs/adr/`, see the `decisions` skill) with its options and reason. The design lists only what was chosen, with the decision id (for example "Express 5 (ADR-0001)"), never the reasons.
 4. **Data model**: the main entities, their fields and relationships, the storage choice, and indexes for the queries that matter. Note what needs migrating if data already exists.
 5. **Interfaces**: the contracts between components (API endpoints, function signatures, events, file formats), and every external service with its limits and failure behavior.
 6. **Code design**, detailed enough that a new developer knows where every new file goes and what it may import:
@@ -80,7 +80,7 @@ For a refactor, describe the target structure and what gets better (what becomes
 
 The plan then keeps the goal, current state, a short design summary with the link, the list of decision ids, and the build plan. Write the design in one place only: the plan links to it and never copies it. When the code changes the design (a new folder, module or error case), update the design in the same change.
 
-**Whys live in the decision log.** The design and the plan say what was chosen and cite the id. The options, trade-offs and reasons are written once, in `docs/DECISIONS.md`.
+**Whys live in the decision records.** The design and the plan say what was chosen and cite the id. The options, trade-offs and reasons are written once, one file per decision in `docs/adr/`.
 
 ### Decide with the user, not for them
 
@@ -100,15 +100,15 @@ A section like architecture or data model is not one decision but several. Never
 
 **Draft mode: full design, then review.** Best when the user wants speed or a complete picture first. Write every section of the design, but make every choice visible and reviewable rather than baked in:
 
-- Each decision is logged in `docs/DECISIONS.md` with its options, the main trade-off of each, your pick and why, and status "proposed".
-- Diagrams and schemas mark which boxes or tables depend on which proposed decision (for example, "Redis (D8)").
+- Each decision gets its own file in `docs/adr/` with its options, the main trade-off of each, your pick and why, and status "proposed".
+- Diagrams and schemas mark which boxes or tables depend on which proposed decision (for example, "Redis (ADR-0008)").
 - Nothing is marked "decided" until the user has reviewed it.
 
-Then present the decisions for review, ordered by how hard they are to change later, and grouped so the user can accept many at once and discuss only the ones they question ("accept all except D8 and D11"). Point out the two or three decisions most worth their attention. A decision they question is then discussed as in guided mode.
+Then present the decisions for review, ordered by how hard they are to change later, and grouped so the user can accept many at once and discuss only the ones they question ("accept all except ADR-0008 and ADR-0011"). Point out the two or three decisions most worth their attention. A decision they question is then discussed as in guided mode.
 
 **Quick mode: single check-in.** For slim designs where most choices follow the existing system. Write the design, then show only the decisions that are hard to change later, with your recommendation, and ask the user to confirm or change them. Skip even this only when there is one obviously right answer, or the user already decided or told you to go ahead.
 
-**In every mode:** record each decision in the decision log with its reason; when the user decides, set its status to "decided". If an answer conflicts with a requirement or an earlier decision, say so before recording it. If the user asks "why" or pushes back, explain or reconsider; that conversation is the point. Choices with an obvious default (pinned versions, env-based config) are stated as defaults in passing rather than asked; the user can still object. For a new system, start the plan file early (goal, quality requirements, decisions so far) and fill it in as decisions are made, so progress survives a new session.
+**In every mode:** record each decision in its own file in `docs/adr/` with its reason; when the user decides, set its status to "decided". If an answer conflicts with a requirement or an earlier decision, say so before recording it. If the user asks "why" or pushes back, explain or reconsider; that conversation is the point. Choices with an obvious default (pinned versions, env-based config) are stated as defaults in passing rather than asked; the user can still object. For a new system, start the plan file early (goal, quality requirements, decisions so far) and fill it in as decisions are made, so progress survives a new session.
 
 No build plan until the decisions it depends on are decided: every step rests on them, so a disagreement found now costs one message.
 
@@ -132,7 +132,7 @@ Per work type:
 - **Migration / upgrade**: back up before any step that changes data; run old and new side by side where possible; switch over in stages; write the rollback for each stage.
 - **Bug**: reproduce it reliably; find the real cause and check whether the same cause exists elsewhere; write a test that fails before the fix and passes after.
 
-Mark steps that can run in parallel (∥) and steps that are hard to undo (⚠: data migrations, deletions, deploys, public releases). If there are more than about ten steps, group them into milestones that each leave the system working.
+Mark steps that can run in parallel (∥) and steps that are hard to undo (⚠: data migrations, deletions, deploys, public releases). If there are more than about ten steps, group them into milestones that each leave the system working. A milestone is a group with a one-line demo outcome ("a user can log in and see only their own notes"), not a task. Each step's `verify:` is its acceptance criterion, so make it a command, a request or a visible result. The plan's "Done when" is the acceptance criterion for the whole goal. If a tasks file is made later, it takes over the task-level criteria (see "Plans, tasks and acceptance criteria" in AGENTS.md).
 
 ## Phase 5: Risks and review
 
@@ -182,7 +182,7 @@ Trim sections that don't apply to the work type.
 ### Key flows
 <numbered steps or sequence for the main path and the riskiest failure path>
 ## Stack
-<what was chosen, each with its decision id, for example "Express 5 (D-001)". No reasons here.>
+<what was chosen, each with its decision id, for example "Express 5 (ADR-0001)". No reasons here.>
 ## Data model
 ## Interfaces
 ## Code design
@@ -202,11 +202,12 @@ Trim sections that don't apply to the work type.
 ## Operations
 
 ## Decisions
-<ids and one-line titles, for example "D-004 Auth: JWT bearer token". Options, trade-offs and reasons are in docs/DECISIONS.md.>
+<ids and one-line titles, for example "ADR-0004 Auth: JWT bearer token". Options, trade-offs and reasons are in docs/adr/.>
 
 # Build plan
 
 ## Milestone 1: <name>
+**Demo:** <what works at the end, in one line>
 - [ ] 1. <step> — verify: <check>
 - [ ] 2. ...
 (mark ⚠ irreversible, ∥ parallelizable, ★ first end-to-end slice)
@@ -227,7 +228,7 @@ If the design lives in `docs/design/design-<short-name>.md`, the plan's Design h
 
 ## Save the plan
 
-Save it as `tech-plan-<short-name>.md` in `docs/plans/` (the default layout in "Project docs" in AGENTS.md; create the folder if it is missing), using the same short name as the idea document if there is one (`idea-market-aggregator.md` → `tech-plan-market-aggregator.md`). For a feature or fix in an existing project, name it after the change (`tech-plan-price-alerts.md`). One change gets one plan: compare approaches as options inside it and record the pick in the decision log. Write a second plan only when the user wants to build and try both approaches (see "One plan per change" in AGENTS.md). If the project already keeps plans or design docs elsewhere, follow that. The design for large work goes in `docs/design/design-<short-name>.md`, in a folder created when it is first written. For a small change planned in chat, offer to save it rather than doing it automatically.
+Save it as `tech-plan-<short-name>.md` in `docs/plans/` (the default layout in "Project docs" in AGENTS.md; create the folder if it is missing), using the same short name as the idea document if there is one (`idea-market-aggregator.md` → `tech-plan-market-aggregator.md`). For a feature or fix in an existing project, name it after the change (`tech-plan-price-alerts.md`). One change gets one plan: compare approaches as options inside it and record the pick as a decision record. Write a second plan only when the user wants to build and try both approaches (see "One plan per change" in AGENTS.md). If the project already keeps plans or design docs elsewhere, follow that. The design for large work goes in `docs/design/design-<short-name>.md`, in a folder created when it is first written. For a small change planned in chat, offer to save it rather than doing it automatically.
 
 Tell the user where the file is and summarise the key decisions and the first milestone in a few lines; don't paste the whole plan again.
 
@@ -237,7 +238,7 @@ Let the user approve or adjust the plan before building, unless they already sai
 
 - Follow the steps in order and run each step's check.
 - Tick each step (`- [x]`) once its check passes, so the file always shows where things stand, even for a new session.
-- If reality contradicts the plan (a spike fails, an API behaves differently, a design choice doesn't fit), stop and update the plan instead of improvising around it: edit the affected design section and steps, add or supersede the entry in the decision log, and add a dated line under `## Changes`. Tell the user when it affects scope, time or a decision they made.
+- If reality contradicts the plan (a spike fails, an API behaves differently, a design choice doesn't fit), stop and update the plan instead of improvising around it: edit the affected design section and steps, add a decision record or supersede the old one, and add a dated line under `## Changes`. Tell the user when it affects scope, time or a decision they made.
 
 A plan is a tool, not a contract: changing it when you learn something is the point. The file makes sure those changes are recorded.
 

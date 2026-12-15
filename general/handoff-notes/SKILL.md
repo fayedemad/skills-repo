@@ -23,7 +23,7 @@ Put it in one file, `docs/HANDOFF.md` by default (see "Project docs" in AGENTS.m
 - **In progress:** what is half done, and the exact state it was left in.
 - **Known gaps:** what is untested, skipped or deviates from the plan, and why.
 - **Next:** the next steps in order, starting with the very next action.
-- **Decisions:** the key choices made, each with a one-line reason, or its id from the decision log (see `decisions`).
+- **Decisions:** the key choices made, each with a one-line reason, or its ADR id (see `decisions`).
 - **Open questions:** what is waiting on the user or on information.
 - **Pointers:** files and commands the next session needs, with paths.
 

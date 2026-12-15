@@ -20,8 +20,9 @@ Skills save their documents in one layout, so every project looks the same and a
 | `plan-<name>.md` | `docs/plans/` | planning |
 | `design-<name>.md` (one document, high to low level) | `docs/design/` | technical-planning (large work; small work keeps the design in the plan) |
 | `tasks-<name>.md` | `docs/tasks/` | spec-to-tasks |
-| `<name>.md` (feature doc) | `docs/features/` | implement |
-| `DECISIONS.md` | `docs/` | decisions |
+| `<name>.md` (usage and operation doc) | `docs/features/` | implement |
+| `NNNN-<title>.md` (one decision per file) | `docs/adr/` | decisions |
+| `README.md` (index: one line per decision) | `docs/adr/` | decisions |
 | `HANDOFF.md` | `docs/` | handoff-notes |
 
 ### Saving
@@ -33,9 +34,16 @@ Skills save their documents in one layout, so every project looks the same and a
 
 ### One plan per change
 
-- A change has one plan. Compare different approaches inside it as options, and record the choice in `DECISIONS.md`.
+- A change has one plan. Compare different approaches inside it as options, and record the choice as a decision record in `docs/adr/`.
 - Write two plans only when both approaches will actually be built and tried. Name each after its approach (`tech-plan-<name>-<approach>.md`), and say in each what is being compared and how the winner will be picked.
-- Every plan has a status line under its title: `draft`, `approved`, `done`, or `superseded by <file>`. When an approach loses, mark its plan superseded and record why in `DECISIONS.md`. Do not delete it: it records what was tried.
+- Every plan has a status line under its title: `draft`, `approved`, `done`, or `superseded by <file>`. When an approach loses, mark its plan superseded and record why in `docs/adr/`. Do not delete it: it records what was tried.
+
+### Plans, tasks and acceptance criteria
+
+- The goal's acceptance criteria are the plan's "Done when".
+- A milestone is a group of steps with a one-line demo outcome. It is a heading, not a task.
+- Without a tasks file (solo work), each plan step's `verify:` is its acceptance criterion, and `implement` ticks the plan steps.
+- With a tasks file (shared work or a tracker), it is the only place for task-level acceptance criteria. Each task links to its plan step, and the plan keeps just the step and a one-line verify. Tick the tasks as they pass, and the plan step when all its tasks are ticked.
 
 ### Finding
 
@@ -57,7 +65,7 @@ Keep large command output out of the conversation, but never at the cost of miss
 ## Docs
 
 - If a change alters behavior that a doc describes (setup steps, flags, config, endpoints, a feature's behavior), update that doc in the same change. Say which docs you checked. This includes usage docs and examples when a change alters how someone does a task.
-- A new feature gets one doc, `docs/features/<name>.md`, kept to about a page. Link to the spec and `DECISIONS.md` instead of copying them. Skip it for tiny changes.
+- A feature that people use or operate gets one usage doc, `docs/features/<name>.md`, kept to about a page: how to use, run, configure and test it, its limits, and links. Contracts live in the design and reasons in the ADRs; link to them instead of copying. Skip it for tiny or internal-only changes.
 
 ## Finishing work
 
