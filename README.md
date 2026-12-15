@@ -52,7 +52,7 @@ Skills write their results to files under `docs/`, so the work outlasts the sess
 | `docs/ideas/idea-<name>.md` | brainstorming | technical-planning, planning, spec-review |
 | `docs/plans/tech-plan-<name>.md` (design and build steps) | technical-planning | spec-to-tasks, spec-review, implement, review-checklist |
 | `docs/plans/plan-<name>.md` (non-code goals) | planning | spec-review |
-| `docs/design/<name>/architecture.md`, `low-level.md` (large work; otherwise the design stays in the plan) | technical-planning | spec-to-tasks, spec-review, implement |
+| `docs/design/design-<name>.md` (one document, high to low level; for small work the design stays in the plan) | technical-planning | spec-to-tasks, spec-review, implement |
 | `docs/tasks/tasks-<name>.md` | spec-to-tasks | implement, or the person doing the tasks |
 | `docs/features/<name>.md` | implement | anyone using or changing the feature |
 | `docs/DECISIONS.md` | decisions | everything that cites a decision by id |

@@ -14,7 +14,7 @@ Keep one log file in the project: `docs/DECISIONS.md` by default (see "Project d
     ### D-012 Use a queue between intake and processing
     Status: decided | proposed | superseded by D-020
     Date: 2026-01-15
-    Options: direct call; queue; batch job
+    Options: direct call (simple, blocks intake); queue (decouples, one more part); batch job (cheap, slow)
     Choice: queue
     Why: intake must stay fast when processing is slow
     Affects: intake API, worker, retry policy
