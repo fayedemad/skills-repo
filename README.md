@@ -45,16 +45,20 @@ For always-on rules, tools that read `AGENTS.md` pick it up from the repo root. 
 - **By name:** to be sure, name it: "use the planning skill", or `/planning` in tools that have slash commands.
 - **Handed on:** skills point to each other (technical-planning → spec-review → write-tests → review-checklist). After one step, the agent can go on to the next. You can also ask for the next one yourself.
 
-Skills write their results to files so the work outlasts the session. The names below are defaults. If a project uses other names or folders, the agent follows them. If it can't find a file, it asks you for the name, a pattern such as `docs/plans/*.md`, or the folder (see "Finding project files" in `AGENTS.md`).
+Skills write their results to files under `docs/`, so the work outlasts the session and the project root stays clean. The names and folders below are defaults, set once in "Project docs" in `AGENTS.md`. If a project uses other names or folders, the agent follows them. If it can't find a file, it asks you for the name, a pattern such as `docs/plans/*.md`, or the folder.
 
 | File | Written by | Read by |
 |---|---|---|
-| `idea-<name>.md` | brainstorming | technical-planning, planning, spec-review |
-| `tech-plan-<name>.md` (design and build steps) | technical-planning | spec-to-tasks, spec-review, implement, review-checklist |
-| `plan-<name>.md` (non-code goals) | planning | spec-review |
-| `tasks-<name>.md` | spec-to-tasks | implement, or the person doing the tasks |
-| `DECISIONS.md` | decisions | everything that cites a decision by id |
-| `HANDOFF.md` | handoff-notes | the next session, first |
+| `docs/ideas/idea-<name>.md` | brainstorming | technical-planning, planning, spec-review |
+| `docs/plans/tech-plan-<name>.md` (design and build steps) | technical-planning | spec-to-tasks, spec-review, implement, review-checklist |
+| `docs/plans/plan-<name>.md` (non-code goals) | planning | spec-review |
+| `docs/design/<name>/architecture.md`, `low-level.md` (large work; otherwise the design stays in the plan) | technical-planning | spec-to-tasks, spec-review, implement |
+| `docs/tasks/tasks-<name>.md` | spec-to-tasks | implement, or the person doing the tasks |
+| `docs/features/<name>.md` | implement | anyone using or changing the feature |
+| `docs/DECISIONS.md` | decisions | everything that cites a decision by id |
+| `docs/HANDOFF.md` | handoff-notes | the next session, first |
+
+A change has one plan, with other approaches compared inside it. Two plans exist only when both approaches are built and tried; the loser is marked superseded, not deleted (see "One plan per change" in `AGENTS.md`).
 
 ## Which skills for which task
 

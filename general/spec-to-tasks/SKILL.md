@@ -9,7 +9,7 @@ Turn a spec or tech plan into tasks someone can pick up and finish without rerea
 
 Where it fits: `brainstorming` decides what to build, `technical-planning` decides how and in what order, and this skill breaks that order into tickets. It is optional: for a solo project, the checkboxes in a tech plan are often enough. Use it when the work is shared, tracked in an issue tracker, or a plan step is too big to do in one sitting.
 
-If the input is a `tech-plan-*.md`, its design sections are the spec and its build plan steps are the starting order: split each step into tasks, keep its milestone grouping and its ⚠, ∥ and ★ marks, and link each task to its step. Don't reopen decisions in its decisions table; if one looks wrong, say so and suggest updating the plan first.
+If the input is a `tech-plan-*.md`, its design sections (in the plan, or in the `docs/design/<name>/` files it links to) are the spec and its build plan steps are the starting order: split each step into tasks, keep its milestone grouping and its ⚠, ∥ and ★ marks, and link each task to its step. Don't reopen decisions in its decisions table; if one looks wrong, say so and suggest updating the plan first.
 
 ## Steps
 
@@ -26,4 +26,4 @@ If the input is a `tech-plan-*.md`, its design sections are the spec and its bui
 
 ## Output
 
-One tasks file with a table of contents. Keep tasks short; link to the spec instead of copying it. Every spec requirement should map to at least one task. Say which ones do not, and why.
+One tasks file, `tasks-<short-name>.md` in `docs/tasks/` (the default layout in "Project docs" in AGENTS.md), using the same short name as the plan or spec it comes from, with a table of contents. Keep tasks short; link to the spec instead of copying it. Every spec requirement should map to at least one task. Say which ones do not, and why.

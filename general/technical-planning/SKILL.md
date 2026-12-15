@@ -52,17 +52,35 @@ Stop exploring when more reading wouldn't change the design.
 Write only the sections the work type needs (see the table). For a feature, write each section as "what changes" against the existing system, not a full description of it. Keep each section as short as it can be while still settling the decision.
 
 1. **Quality requirements**: who uses it and how many; scale (requests per second, data size, growth); how fast it must respond; how available it must be; security and privacy needs; running cost limit. Use rough numbers, not adjectives ("about 50 users, 10k price rows a day", not "scalable"). Design for about 10× the expected load, not 1000×.
-2. **Architecture**: the main components, what each is responsible for, how data flows between them (sync or async, push or pull, scheduled or on demand), and where state lives. Add a simple diagram for anything with more than two components.
+2. **Architecture**, written from the high level down so a reader can zoom in step by step:
+   - **Context**: who uses the system and which outside systems it talks to. A few lines or one small diagram.
+   - **Components**: a diagram, and for each component its responsibility, what it may call (sync or async, push or pull, scheduled or on demand), and where its state lives.
+   - **Key flows**: numbered steps or a sequence diagram for the main success path and for the riskiest failure path. Not one per endpoint.
 3. **Stack**: for each real choice (language, framework, database, hosting, key libraries), give two or three genuine options with their main trade-off, recommend one, and say why. Prefer what the user already knows and what the project already uses unless there's a concrete reason not to. Record each choice in the decisions table.
 4. **Data model**: the main entities, their fields and relationships, the storage choice, and indexes for the queries that matter. Note what needs migrating if data already exists.
 5. **Interfaces**: the contracts between components (API endpoints, function signatures, events, file formats), and every external service with its limits and failure behavior.
-6. **Code design**: folder and module layout; layers and which way dependencies point; the key abstractions (for example one interface every data source implements); error handling and retries; configuration and secrets; logging. For existing code, match its structure and patterns rather than inventing new ones.
+6. **Code design**, detailed enough that a new developer knows where every new file goes and what it may import:
+   - **Folder structure**: a tree with one line of responsibility per folder and file. For existing code, show only what is new, changed or removed, and mark each.
+   - **Dependency rules**: written as rules ("routes call repositories, never the reverse"; "only one file reads the environment").
+   - **Module interfaces**: for each module that others call, its public functions with inputs, output and errors. Name the key abstractions (for example one interface every data source implements).
+   - **Config table**: name, default, required or not, purpose. Never put secret values in the plan.
+   - **Error table**: condition, result the caller sees, and which code handles it. Include retries where they apply.
+   - **Logging**: what is logged and what must never be (passwords, tokens).
+
+   For existing code, match its structure and patterns rather than inventing new ones.
 7. **Testing strategy**: what gets unit tests, what gets integration tests, what is checked by hand, and what test data is needed.
 8. **Operations**: how it's deployed, scheduled jobs, monitoring and alerts, backups, expected cost.
 
 For a feature also cover: edge cases, errors, empty states, permissions, and whether it needs an on/off switch to ship safely.
 
 For a refactor, describe the target structure and what gets better (what becomes easier to change or test). Behavior must not change; feature ideas found along the way go to follow-ups.
+
+**Where the design is written.** Keep it inside the plan while the Design half stays under about 150 lines. For a new system, or once it grows past that, write it as two files in `docs/design/<short-name>/` and link them from the plan:
+
+- `architecture.md`: quality requirements, architecture (context, components, key flows), stack, data model, interfaces, operations.
+- `low-level.md`: code design (folder structure, dependency rules, module interfaces, config, errors, logging) and the testing strategy.
+
+The plan then keeps the goal, a short design summary with the two links, the decisions table and the build plan. Write the design in one place only: the plan links to it and never copies it. When the code changes the design (a new folder, module or error case), update the design file in the same change.
 
 ### Decide with the user, not for them
 
@@ -139,6 +157,7 @@ Trim sections that don't apply to the work type.
 # Tech plan: <short name>
 
 **Work type:** <new system | feature | refactor | migration | bug>
+**Status:** draft | approved | done | superseded by <file>
 
 ## Goal
 <one or two sentences>
@@ -152,12 +171,28 @@ Trim sections that don't apply to the work type.
 
 ## Quality requirements
 ## Architecture
-<components, data flow, diagram>
+### Context
+<users, the system, outside systems it talks to>
+### Components
+<diagram; per component: responsibility, may call, where state lives>
+### Key flows
+<numbered steps or sequence for the main path and the riskiest failure path>
 ## Stack
 ## Data model
 ## Interfaces
 ## Code design
-<layout, layers, key abstractions, errors, config, logging>
+### Folder structure
+<tree, one line of responsibility per folder and file; mark new / changed / removed>
+### Dependency rules
+### Module interfaces
+<public functions per module: inputs, output, errors>
+### Config
+| Name | Default | Required | Purpose |
+|---|---|---|---|
+### Errors
+| Condition | Result | Handled by |
+|---|---|---|
+### Logging
 ## Testing strategy
 ## Operations
 
@@ -182,17 +217,19 @@ Trim sections that don't apply to the work type.
 <dated log of changes to this plan>
 ```
 
-For a small feature, refactor or bug, a short version is fine: goal, a few lines of "what changes", steps with checks, risks.
+For a small feature, refactor or bug, a short version is fine: goal, a few lines of "what changes", steps with checks, risks. A feature shows Context and Components only if they change, and a Folder structure that lists just the new, changed and removed files.
+
+If the design lives in `docs/design/<short-name>/`, the plan's Design half becomes a summary of about five lines plus links to `architecture.md` and `low-level.md`.
 
 ## Save the plan
 
-Save it as `tech-plan-<short-name>.md` in the project (under `docs/` if that folder exists), next to the idea document if there is one, using the same short name (`idea-market-aggregator.md` → `tech-plan-market-aggregator.md`). For a feature or fix in an existing project, name it after the change (`tech-plan-price-alerts.md`). If the project already keeps plans or design docs elsewhere, follow that. For a small change planned in chat, offer to save it rather than doing it automatically.
+Save it as `tech-plan-<short-name>.md` in `docs/plans/` (the default layout in "Project docs" in AGENTS.md; create the folder if it is missing), using the same short name as the idea document if there is one (`idea-market-aggregator.md` → `tech-plan-market-aggregator.md`). For a feature or fix in an existing project, name it after the change (`tech-plan-price-alerts.md`). One change gets one plan: compare approaches as options inside it and record the pick in the decisions table. Write a second plan only when the user wants to build and try both approaches (see "One plan per change" in AGENTS.md). If the project already keeps plans or design docs elsewhere, follow that. Design files for large work go in `docs/design/<short-name>/`, created when the first one is written. For a small change planned in chat, offer to save it rather than doing it automatically.
 
 Tell the user where the file is and summarise the key decisions and the first milestone in a few lines; don't paste the whole plan again.
 
 ## After the plan
 
-Let the user approve or adjust the plan before building, unless they already said to go ahead. While building:
+Let the user approve or adjust the plan before building, unless they already said to go ahead. Set the status to `approved` when they do, and to `done` when every step is ticked. While building:
 
 - Follow the steps in order and run each step's check.
 - Tick each step (`- [x]`) once its check passes, so the file always shows where things stand, even for a new session.

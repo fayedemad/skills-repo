@@ -9,14 +9,39 @@ Short rules that apply to every task. Longer procedures live in the skills under
 - Commit only when asked. Do not push or force-push unless asked.
 - For commit and PR practice, see `general/commit-hygiene`.
 
-## Finding project files
+## Project docs
 
-Skills name files like `idea-*.md`, `tech-plan-*.md`, `plan-*.md`, `tasks-*.md`, `DECISIONS.md` and `HANDOFF.md`. These are defaults, not requirements. A project may use other names or folders.
+Skills save their documents in one layout, so every project looks the same and any session knows where to look. Skills point to this section instead of naming folders themselves: change the layout here and they all follow.
 
-- To find a file, search for the default name first, then for likely variants: other names, other letter case, and folders such as `docs/`, `notes/`, `adr/` or `specs/`.
-- If nothing fits, or several files could be the one, ask the user for the file name, a pattern (for example `docs/plans/*.md`) or the folder to look in. Do not guess between candidates.
-- Before creating one of these files, check that the project does not already keep it under another name. If unsure, ask where it should go and what to call it.
-- Once the user answers, use that name and place for the rest of the work, and note it in the handoff note so the next session doesn't ask again. If they want it to apply from now on, add it to the project's AGENTS.md.
+| File | Folder | Written by |
+|---|---|---|
+| `idea-<name>.md` | `docs/ideas/` | brainstorming |
+| `tech-plan-<name>.md` | `docs/plans/` | technical-planning |
+| `plan-<name>.md` | `docs/plans/` | planning |
+| `architecture.md`, `low-level.md` | `docs/design/<name>/` | technical-planning (large work only) |
+| `tasks-<name>.md` | `docs/tasks/` | spec-to-tasks |
+| `<name>.md` (feature doc) | `docs/features/` | implement |
+| `DECISIONS.md` | `docs/` | decisions |
+| `HANDOFF.md` | `docs/` | handoff-notes |
+
+### Saving
+
+- Use one short kebab-case `<name>` for a piece of work across all its files: `idea-price-alerts.md`, `tech-plan-price-alerts.md`, `tasks-price-alerts.md`.
+- Create a folder when its first file is saved. Do not create empty folders. Do not save these files in the project root.
+- Which place wins: what the user asks for now, then the project's own AGENTS.md, then a place the project already uses for that kind of file, then this table.
+- A project that already keeps these files elsewhere (for example in the root) keeps using that place. Ask once whether to move them into this layout. Do not move them without a yes.
+
+### One plan per change
+
+- A change has one plan. Compare different approaches inside it as options, and record the choice in `DECISIONS.md`.
+- Write two plans only when both approaches will actually be built and tried. Name each after its approach (`tech-plan-<name>-<approach>.md`), and say in each what is being compared and how the winner will be picked.
+- Every plan has a status line under its title: `draft`, `approved`, `done`, or `superseded by <file>`. When an approach loses, mark its plan superseded and record why in `DECISIONS.md`. Do not delete it: it records what was tried.
+
+### Finding
+
+- Look in the default folder first. Then look for variants: other names or letter case, the project root, and folders such as `docs/`, `notes/`, `adr/` or `specs/`.
+- If nothing fits, or several files could be the one, ask the user for the file name, a pattern (for example `docs/plans/*.md`) or the folder. Do not guess between candidates.
+- Once the user answers, use that name and place for the rest of the work and note it in the handoff note. If it should apply from now on, add it to the project's AGENTS.md.
 
 ## Command output
 
