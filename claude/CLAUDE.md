@@ -20,7 +20,8 @@ Delegate only when the task is big enough to be worth it: a sub-agent starts fro
 | Work | Who does it |
 |---|---|
 | Talking with me, decisions, small edits | main session |
-| Searching many files, reading long logs | sub-agent on Haiku |
+| Planning and design (technical-planning, planning, decisions) | Opus: the main session when it runs on Opus, otherwise a sub-agent on Opus |
+| Searching: many files, long logs, web research (for example for teachme) | sub-agent on Haiku |
 | Implementing an agreed plan step, writing tests | sub-agent on Sonnet |
 | Reviewing a big or risky change, hard bugs | sub-agent on Opus with fresh context |
 
