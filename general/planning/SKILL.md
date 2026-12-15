@@ -91,6 +91,8 @@ Use this structure, trimming sections that don't apply to small tasks:
 ```markdown
 # Plan: <short name>
 
+**Status:** draft | approved | done | superseded by <file>
+
 ## Goal
 <one or two sentences> 
 **Done when:** <checkable conditions>
@@ -118,7 +120,7 @@ For anything bigger than a quick task, write steps as Markdown checkboxes (`- [ 
 
 ## Save the plan
 
-Save the plan as a file so it outlives the conversation: `plan-<short-name>.md` in the current project or working folder, next to the idea document if one exists (under `docs/` if that folder exists). Use the same short name as the idea document (`idea-habit-tracker.md` → `plan-habit-tracker.md`) so the pair is easy to find. If the user asked for a different place or format, use that. For a small task planned in chat, offer to save it rather than doing so automatically.
+Save the plan as a file so it outlives the conversation: `plan-<short-name>.md` in `docs/plans/` (the default layout in "Project docs" in AGENTS.md; create the folder if it is missing). Use the same short name as the idea document (`idea-habit-tracker.md` → `plan-habit-tracker.md`) so the pair is easy to find. Keep one plan per goal and weigh other approaches inside it; write a second plan only to try two approaches for real (see "One plan per change" in AGENTS.md). If the user asked for a different place or format, use that. For a small task planned in chat, offer to save it rather than doing so automatically.
 
 Tell the user where the file is, and summarise the plan in a few lines rather than pasting it all again.
 
