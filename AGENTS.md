@@ -18,7 +18,7 @@ Skills save their documents in one layout, so every project looks the same and a
 | `idea-<name>.md` | `docs/ideas/` | brainstorming |
 | `tech-plan-<name>.md` | `docs/plans/` | technical-planning |
 | `plan-<name>.md` | `docs/plans/` | planning |
-| `architecture.md`, `low-level.md` | `docs/design/<name>/` | technical-planning (large work only) |
+| `design-<name>.md` (one document, high to low level) | `docs/design/` | technical-planning (large work; small work keeps the design in the plan) |
 | `tasks-<name>.md` | `docs/tasks/` | spec-to-tasks |
 | `<name>.md` (feature doc) | `docs/features/` | implement |
 | `DECISIONS.md` | `docs/` | decisions |
