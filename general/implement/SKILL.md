@@ -1,20 +1,39 @@
 ---
 name: implement
-description: Use to build from an approved plan or task list, one task at a time, checking each before moving on. Use it when the user says implement, build, "do task 3", "next task", "continue the plan" or "/implement". Optional argument - a task id or title, "next" (default), or "all".
-argument-hint: "[task id or title | next | all]"
+description: Use to build from an approved plan or task list, one task at a time, checking each before moving on. Use it when the user says implement, build, "do task 3", "next task", "continue the plan" or "/implement". Optional argument - a task id or title, "next" (default), "milestone" (optionally with a name or number), or "all". Also use it for "implement milestone 2", "do the next milestone" and "continue".
+argument-hint: "[task id or title | next | milestone [name or number] | all]"
 ---
 
 # Implement
 
 Build from `tech-plan-*.md`, `plan-*.md` or `tasks-*.md` one task at a time, so the file always shows where the work stands. Find the file by the rules in AGENTS.md ("Project docs"); plans are in `docs/plans/` and task lists in `docs/tasks/` by default. If there is no plan and the work is more than a small change, offer `technical-planning` first. For a one-line change, skip all of this and just make it and check it.
 
-## Pick the task
+## Pick the work
 
 - No argument or `next`: the first unticked task whose dependencies are ticked.
 - A task id or title: that task. If its dependencies are not done, say so and ask whether to do them first.
-- `all`: the remaining tasks in order, one after the other.
+- `milestone`, `milestone <name or number>`, or "the next milestone": every unticked task of that milestone, as a queue (see below). With no name, the first milestone that has an unticked task.
+- `all`: every remaining task, as a queue, milestone after milestone. It still stops at each milestone boundary (see "Finish a milestone").
 
 If the argument matches nothing or several tasks, list the candidates and ask.
+
+## The queue
+
+For `milestone` and `all`, build the queue before touching code:
+
+1. List the milestone's unticked tasks and put them in order: dependencies first, then the ones marked ∥ or ★ as the plan says, then by risk. A task whose dependency is in another milestone that is not done blocks the queue: say so.
+2. Show the queue in one short list (ids, titles, order) and the milestone's demo outcome, then start. Do not wait for approval unless something is unclear or blocked.
+3. Run the tasks one after another with the steps in "For each task". After each task, print what is left ("Queue: T05, T06, T07 left"). The tasks file is the real queue: a task is out of the queue when it is ticked, so a stopped queue resumes from the first unticked task.
+4. Stop the queue at the first failure that two attempts did not fix, a conflict with the plan or a decision, a question only the user can answer, or when context is running low. At a stop, leave the exact state in the task file and the handoff note, and say how to resume.
+5. Independent tasks (∥) that are large and alike, such as batches of lessons, can be given to sub-agents, each with a self-contained brief and the task file as its spec. Check each result before ticking it.
+
+## Start of a milestone
+
+Before the first task of a milestone, or after a gap since the last session:
+
+1. Read the handoff note (`docs/HANDOFF.md`) if there is one. Treat it as a claim, not a fact.
+2. Check reality against it: version control state, and the project's test, type-check and build commands. If they disagree with the note (failing checks, files no one mentioned, work by another session), say so and ask before continuing.
+3. If the previous milestone's demo was never verified, say so and offer to verify it first.
 
 ## For each task
 
@@ -27,13 +46,22 @@ If the argument matches nothing or several tasks, list the candidates and ask.
 
 ## When to stop
 
-- **Between tasks:** stop and wait for the user's OK, unless they said `all` or "keep going". With `all`, stop at the first failure, conflict or question.
+- **Between tasks:** for a single task or `next`, stop and wait for the user's OK. For a queue (`milestone` or `all`), keep going until the queue is empty or a stop rule in "The queue" applies.
 - **The plan is wrong, or a task contradicts a decision:** stop. Do not work around it. Record the change with `decisions` and update the plan, the design and the tasks, then continue.
 - **The task needs something outside scope** (a new dependency, a schema change, touching data or production): ask first.
 
 ## Docs
 
 For a new feature that people use or operate, create `docs/features/<name>.md` from `feature-doc-template.md` (next to this file) before or with the first task, and keep it current as tasks finish. It is a usage and operation doc: how to use, run, configure and test it. Contracts stay in the design and reasons in the ADRs; link to them. Skip it for tiny or internal-only changes. If a task changes behavior that a doc describes, update that doc in the same change (see "Docs" in AGENTS.md). If the code adds or changes a folder, module, interface, config entry or error that the design describes, update the design in the same change.
+
+## Finish a milestone
+
+When the last task of a milestone is ticked:
+
+1. Verify the milestone, not only its tasks: run the project's full checks and the milestone's demo outcome (open the pages or run the commands, and look for errors). Report what passed and what you did not verify. Tick the plan steps that are now complete.
+2. Rewrite the handoff note (`handoff-notes`). It must say which milestone finished or, if not finished, the exact state, what was verified and how, gaps, decisions, and **Next: the first task of the next milestone, with its file path**.
+3. Ask whether to commit, and separately whether to push. Never do either unasked.
+4. **Stop here.** Do not start the next milestone in the same session when the project's rules say one milestone per session (AGENTS.md or the handoff note). Otherwise ask whether to continue. End with: "Start a new session and run /implement milestone."
 
 ## When the work is done
 
