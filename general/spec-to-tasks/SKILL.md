@@ -15,7 +15,10 @@ If the input is a `tech-plan-*.md`, its design sections (in the plan, or in the 
 
 1. Read the spec and its decisions. If the user says it is approved, treat it as approved. If it clearly is not, say what is unsettled.
 2. Find the gaps: missing behavior, unclear limits, undefined errors. Sort them in two groups. A blocking gap changes which tasks exist or how they depend on each other (for example, whether login already exists). Ask about blocking gaps, one short list. A non-blocking gap only changes a detail (a limit value, a status code). Do not stop for these: pick a sensible default, write it into the task as an assumption, and list it under open questions. The user needs a plan they can react to, not a questionnaire.
-3. Split the work into tasks that each change one thing and can be checked on their own. If a task needs "and" in its title, split it.
+3. Split the work into tasks, each about one sitting of work (a few hours to a day) that changes one thing and can be checked on its own.
+   - Split when the parts could be done, checked or handed off separately. Keep them together when they are one change (a registry and the loader that reads it). An "and" in a title is a hint to look, not a rule.
+   - **Batch repeated items.** When many items share one template and the same acceptance criteria (lessons, question banks, endpoints of one kind, translations, similar migrations), make one task per batch of about 3 to 5, with a checklist of the items inside it. Do not make one task per item.
+   - **Keep the count readable.** A plan of about 20 steps usually gives 10 to 30 tasks. Past about 40, you are probably splitting too fine: batch or merge. Tell the user the count and offer to merge or split.
 4. Give each task:
    - a short title and an id
    - the spec section it comes from
@@ -26,4 +29,12 @@ If the input is a `tech-plan-*.md`, its design sections (in the plan, or in the 
 
 ## Output
 
-One tasks file, `tasks-<short-name>.md` in `docs/tasks/` (the default layout in "Project docs" in AGENTS.md), using the same short name as the plan or spec it comes from, with a table of contents. Keep tasks short; link to the spec instead of copying it. Group tasks under their milestone headings, each with its demo outcome. Every spec requirement should map to at least one task. Say which ones do not, and why. Tick the tasks as they pass; tick the plan step when all its tasks are ticked.
+**Layout.** Default: one tasks file, `tasks-<short-name>.md` in `docs/tasks/` (the default layout in "Project docs" in AGENTS.md), using the same short name as the plan or spec it comes from, with a table of contents. If the user asks for one file per task, or the tasks will become separate tickets, write a folder instead: `docs/tasks/<short-name>/` holding a `README.md` index and one file per task, `T<NN>-<slug>.md`. What the user asks for now wins over the default. If it is unclear which they want, ask once.
+
+- **Index (`README.md`):** a table of contents, tasks grouped under milestone headings with each demo outcome, one checkbox line per task linking to its file (with the ∥ and ★ marks and the plan step), the spec coverage notes, and the assumptions and open questions.
+- **Task file:** title with id, milestone, plan step(s), status line (`[ ] todo`), depends on (links to other task files), spec link, a short "What", a "Checklist" of items if it is a batch, and "Acceptance criteria". Ids follow build order.
+- A batch task is done when every item in its checklist passes. Tick the checklist items, the criteria and the status line in the task file, then its box in the index.
+
+Keep tasks short; link to the spec instead of copying it. Group tasks under their milestone headings, each with its demo outcome. Every spec requirement should map to at least one task. Say which ones do not, and why. Tick the tasks as they pass; tick the plan step when all its tasks are ticked.
+
+Before presenting, check the count against step 3, and check that every plan step is covered by at least one task.
