@@ -18,7 +18,7 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       commit-hygiene/          small focused commits and clear messages
       review-checklist/        review code changes for bugs and risks
       write-tests/             tests that fail when the code is wrong
-      implement/               build from the plan one task at a time, check and tick each (/implement [task|next|all])
+      implement/               build from the plan one task at a time, or a whole milestone as a queue with a handoff note at the end (/implement [task|next|milestone|all])
       local-env/               run, reset, verify and extend a local container stack
       install-missing-tool/    detect the system, ask, install and verify a missing tool
       teachme/                 teach a concept as a saved lesson, researched when not in the chat or project (/teachme <topic>)
@@ -54,7 +54,7 @@ Skills write their results to files under `docs/`, so the work outlasts the sess
 | `docs/plans/tech-plan-<name>.md` (design and build steps) | technical-planning | spec-to-tasks, spec-review, implement, review-checklist |
 | `docs/plans/plan-<name>.md` (non-code goals) | planning | spec-review |
 | `docs/design/design-<name>.md` (one document, high to low level; for small work the design stays in the plan) | technical-planning | spec-to-tasks, spec-review, implement |
-| `docs/tasks/tasks-<name>.md` | spec-to-tasks | implement, or the person doing the tasks |
+| `docs/tasks/tasks-<name>.md`, or a folder `docs/tasks/<name>/` with one file per task and an index | spec-to-tasks | implement, or the person doing the tasks |
 | `docs/features/<name>.md` (how to use, run, configure and test it) | implement | anyone using or operating the feature |
 | `docs/adr/NNNN-<title>.md` (one decision per file) and `docs/adr/README.md` (index) | decisions | everything that cites a decision by id |
 | `docs/lessons/NNNN-<topic>.md` and `docs/lessons/README.md` (index) | teachme | the user, to learn and review |
