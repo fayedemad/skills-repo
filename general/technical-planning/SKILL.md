@@ -80,6 +80,14 @@ For a refactor, describe the target structure and what gets better (what becomes
 
 The plan then keeps the goal, current state, a short design summary with the link, the list of decision ids, and the build plan. Write the design in one place only: the plan links to it and never copies it. When the code changes the design (a new folder, module or error case), update the design in the same change.
 
+**Designs stay current, plans are history.** A design document describes one area of the system as it is now, and it changes with the code. A plan records one change and is frozen once it is `done`. So:
+
+- A later change to an area that already has a design edits that design (or adds a section to it). It does not get a new design file. A new design file is only for a new area whose design passes about 100 lines.
+- Once a project has two or more design documents, keep a one-page system overview, `docs/design/architecture.md`: the parts of the app, one line each, with a link to the design that covers it and any rules that cross areas. Add a line when a design is added.
+- Never reopen a `done` plan for new work: write a new plan. A small fix needs no plan.
+- When documents disagree, the code, the designs and the ADRs are the truth. A done plan is not, and is not edited to agree (add a dated line under its `## Changes` only when it misleads).
+- State each number or limit once, in the design, with what it measures (for example "first-load JS of a lesson page, as `next build` reports it, under 150 kB"). Plans and tasks cite it instead of restating it.
+
 **Whys live in the decision records.** The design and the plan say what was chosen and cite the id. The options, trade-offs and reasons are written once, one file per decision in `docs/adr/`.
 
 ### Decide with the user, not for them
@@ -219,7 +227,7 @@ Trim sections that don't apply to the work type.
 <only those that need the user's answer, each phrased to be answered quickly>
 
 ## Changes
-<dated log of changes to this plan>
+<dated log of changes to this plan, oldest first, one line each: "- YYYY-MM-DD: ...". It says what changed in the plan and when. New modules, types and limits go in the design and choices in docs/adr/; a line here points to them, it does not hold them.>
 ```
 
 For a small feature, refactor or bug, a short version is fine: goal, a few lines of "what changes", steps with checks, risks. A feature shows Context and Components only if they change, and a Folder structure that lists just the new, changed and removed files.
@@ -239,6 +247,7 @@ Let the user approve or adjust the plan before building, unless they already sai
 - Follow the steps in order and run each step's check.
 - Tick each step (`- [x]`) once its check passes, so the file always shows where things stand, even for a new session.
 - If reality contradicts the plan (a spike fails, an API behaves differently, a design choice doesn't fit), stop and update the plan instead of improvising around it: edit the affected design section and steps, add a decision record or supersede the old one, and add a dated line under `## Changes`. Tell the user when it affects scope, time or a decision they made.
+- When a milestone finishes, bring the design up to date with what was built (new files, modules, types, frame kinds, limits) before ticking it. The Changes line for the milestone stays short and links to the design.
 
 A plan is a tool, not a contract: changing it when you learn something is the point. The file makes sure those changes are recorded.
 

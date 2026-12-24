@@ -59,9 +59,10 @@ For a new feature that people use or operate, create `docs/features/<name>.md` f
 When the last task of a milestone is ticked:
 
 1. Verify the milestone, not only its tasks: run the project's full checks and the milestone's demo outcome (open the pages or run the commands, and look for errors). Report what passed and what you did not verify. Tick the plan steps that are now complete.
-2. Rewrite the handoff note (`handoff-notes`). It must say which milestone finished or, if not finished, the exact state, what was verified and how, gaps, decisions, and **Next: the first task of the next milestone, with its file path**.
-3. Ask whether to commit, and separately whether to push. Never do either unasked.
-4. **Stop here.** Do not start the next milestone in the same session when the project's rules say one milestone per session (AGENTS.md or the handoff note). Otherwise ask whether to continue. End with: "Start a new session and run /implement milestone."
+2. Check the design against the code: every file, module, type, config entry and limit the milestone added or changed is in the design document (and a new area is in `docs/design/architecture.md`, if there is one). Fix the design before going on; a fact that is only in the plan's Changes log is a gap.
+3. Rewrite the handoff note (`handoff-notes`). It must say which milestone finished or, if not finished, the exact state, what was verified and how, gaps, decisions, and **Next: the first task of the next milestone, with its file path**.
+4. Ask whether to commit, and separately whether to push. Never do either unasked.
+5. **Stop here.** Do not start the next milestone in the same session when the project's rules say one milestone per session (AGENTS.md or the handoff note). Otherwise ask whether to continue. End with: "Start a new session and run /implement milestone."
 
 ## When the work is done
 

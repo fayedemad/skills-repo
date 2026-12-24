@@ -30,7 +30,9 @@ Rules:
 4. Do not rewrite a past decision. To change one, add a new file and mark the old one "superseded by ADR-xxxx" in its Status line and in the index. The Status line is the only thing you edit in an old file.
 5. Check the index before suggesting something. If it was already decided or rejected, say so and give the id.
 6. Keep each file short, under about 25 lines. It holds the outcome. The discussion belongs somewhere else.
-7. If the project already keeps decisions somewhere else (a `DECISIONS.md`, an ADR folder with its own numbering, a decisions table in the plan), use that instead of starting a second log.
+7. Write an ADR only for a choice that is hard to undo or that someone could reasonably argue about later (a stack, a data model, a protocol, a scope line). A small choice made while building (a field name, a helper, a UI control) goes in the design as a one-line note where it applies, not in an ADR.
+8. When the user decides, the record says only what was chosen: drop "recommended" or "proposed" from its headings. The Status line alone carries the state.
+9. If the project already keeps decisions somewhere else (a `DECISIONS.md`, an ADR folder with its own numbering, a decisions table in the plan), use that instead of starting a second log.
 
 ## 2. When a decision changes, sync what depends on it
 

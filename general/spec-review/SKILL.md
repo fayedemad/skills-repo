@@ -16,11 +16,13 @@ Different documents fail in different ways. Read the whole thing first, then ide
 - **Design / architecture**: will this structure work, at this scale, with these constraints?
 - **Plan** (e.g. `plan-*.md`, or the build plan half of a `tech-plan-*.md`): will these steps, in this order, actually reach "done"? For a tech plan, also review its design half as a design (in the plan, or in the `docs/design/design-<name>.md` it links to): does every decision have a record with a reason in `docs/adr/`, does the depth fit the work type, and is every "Left for planning" question from the idea document answered?
 
+- **Docs set** (a plan, its design and ADRs together, or "is everything in sync?"): compare every number, limit, name, file path and status across them, the project's AGENTS.md and the handoff note. Flag a limit stated with two different baselines or units, facts that only exist in a plan's Changes log, an ADR that still says "recommended" after it was decided, and project rules that point to one plan or design when there are several.
+
 Also find the goal behind the document (its own summary, a linked idea or ticket, or the user). Every check below is ultimately against that goal.
 
 ## 2. Core checks (every document)
 
-1. **Contradictions**: two places that say different things about the same behavior, name, number, limit or flow.
+1. **Contradictions**: two places that say different things about the same behavior, name, number, limit or flow, including the same limit measured two ways (for example "under 150 kB beyond the shared bundle" in one place and "150 kB first load" in another).
 2. **Gaps**: inputs, states, errors, permissions or limits that are never described. Ask "what happens when..." for empty, huge, duplicate, concurrent, unauthorized, offline and failed cases, and for the first-time and returning user.
 3. **Vague wording**: "fast", "secure", "simple", "user-friendly", "as needed", "etc.", "should". Each needs a number, an example, or a testable statement.
 4. **Untestable requirements**: if no one could tell whether it is met, it is not a requirement yet. Suggest the check that would make it testable.
