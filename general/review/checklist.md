@@ -25,7 +25,28 @@ When a plan exists, check the change against it: does it do the step it claims t
 9. **Fit**: does it match the surrounding code, patterns and conventions? Does it duplicate something that already exists? Is anything added that the change didn't need?
 10. **Clarity**: names, dead code, leftover debugging, surprising behavior that needs a comment. This comes last because it matters least.
 
-## 3. By kind of change
+## 3. Business logic
+
+Check the rules, not only the code. Take them from the plan, spec, design or tasks.
+
+- **Every rule is built**: each rule and "Done when" condition has code that implements it. Trace each one through the code, not just through one test.
+- **No invented rules**: nothing does more, less or differently than the spec says (an extra limit, a silent default, a skipped case).
+- **Numbers**: calculations, rounding, units, currencies, time zones and limits match the spec exactly, including at the boundaries.
+- **States**: every state change is allowed by the rules; no impossible state can be reached, and nothing gets stuck in a state with no way out.
+- **Who may do what**: roles and permissions behave as specified for each kind of user, including the ones the spec forgets (anonymous, admin, the owner of the data).
+- **Words match behavior**: labels, messages and docs say what the code actually does.
+
+## 4. UI and accessibility (only when the change has a UI)
+
+If the change touches no screen, page or component a person sees, skip this section completely and leave it out of the report, including "Not checked".
+
+- **States**: empty, loading, error, partial and very long content all show something sensible.
+- **Keyboard**: everything works without a mouse; focus is visible and moves in a sensible order; dialogs trap and return focus.
+- **Labels and contrast**: controls have labels, images have text alternatives, and text is readable in every theme.
+- **Sizes**: small screens and zoom do not break the layout or hide controls.
+- **Feedback**: every action shows that it happened or why it failed.
+
+## 5. By kind of change
 
 Apply the matching points on top of the list above:
 

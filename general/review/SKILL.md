@@ -21,9 +21,10 @@ For `milestone` and `feature`, choose the plan and milestone by "Which plan and 
 1. **Intent.** Find what the change is for: the plan step and its `verify:`, the tasks' criteria, the pull request description, the commit messages, the request. Write it in one or two sentences. If it cannot be found, say so and review against the most likely reading.
 2. **Scope.** Review exactly the change: for a milestone, its commits and files (the task files, the handoff note and `git log` show which); for a feature, everything since the plan was approved. Leave out work from other sessions that happens to be in the working tree.
 3. **Who reviews.** Review it yourself by default. Use a sub-agent with fresh context when the change is large or risky: see each mode for when. Give it a self-contained brief: the diff range or files, the intent, the parts of the design and the ADRs that apply, `checklist.md` (next to this file) and the report format below. Check every finding it returns before you report it.
-4. **Look.** Follow `checklist.md`: get the whole picture, then look for problems in its order, then the points for the kind of change. Scale the effort to the change. Where you can, run it: tests, build, type checker, and the changed behavior itself.
-5. **Verify each finding.** Read the code or reproduce it. Drop what does not hold up. If you are unsure, it is a question, not a defect.
-6. **Rank.** **blocker**: wrong, unsafe, loses data, breaks a criterion, a design rule or a decided ADR. **should fix**: a real problem that will not break things now. **nit**: style or small clarity points; keep them few.
+4. **Run the tests, do not write them.** Run the full suite, including the end-to-end and acceptance tests the plan names. A missing or weak test is a finding; it is fixed through `write-tests`, not written during the review.
+5. **Look.** Follow `checklist.md`: get the whole picture, look for problems in its order, check the business logic against the rules, the UI only if the change has one (otherwise skip it and do not mention it), then the points for the kind of change. Scale the effort to the change. Where you can, run it: tests, build, type checker, and the changed behavior itself.
+6. **Verify each finding.** Read the code or reproduce it. Drop what does not hold up. If you are unsure, it is a question, not a defect.
+7. **Rank.** **blocker**: wrong, unsafe, loses data, breaks a criterion, a design rule or a decided ADR. **should fix**: a real problem that will not break things now. **nit**: style or small clarity points; keep them few.
 
 ## Fixing findings (every mode)
 
@@ -36,7 +37,7 @@ For `milestone` and `feature`, choose the plan and milestone by "Which plan and 
 
 Run after the milestone's demo is verified.
 
-- Scope: this milestone's diff only. Check it against its tasks' criteria, the design's dependency rules and the ADRs the tasks cite.
+- Scope: this milestone's diff only. Check it against its tasks' criteria, the design's dependency rules and the ADRs the tasks cite. Go through the whole checklist on that diff.
 - Who: yourself, unless the milestone is the foundation (the first milestone, or one marked ★), changes a shared core module, has an irreversible step (⚠), or its diff is over about 500 lines. Then a fresh sub-agent.
 - Blockers are fixed now. The milestone is not finished until they are.
 - Should-fix findings and nits are not fixed now unless the user asks. List them in the handoff note under "Review findings left (<plan> M<n>)", so `review feature` picks them up.
@@ -48,7 +49,7 @@ Run after the milestone's demo is verified.
 Run when every step of the plan is ticked.
 
 1. **Ready?** Every step and task is ticked and the last milestone's demo was verified; the project's checks pass now. If not, stop and say what is left.
-2. **Review the whole change.** For a large or risky feature, use a fresh sub-agent. Start from the "Review findings left" lists in the handoff notes and the plan's Changes log. Do not review each milestone line by line again: look at how the milestones fit together, whether every "Done when" condition is met, the design's rules and the decided ADRs, and anything beyond the plan's scope.
+2. **Review the whole change.** For a large or risky feature, use a fresh sub-agent. Run every acceptance and end-to-end test; a "Done when" condition with no automated check, and no stated reason to stay manual, is a finding. Start from the "Review findings left" lists in the handoff notes and the plan's Changes log. Do not review each milestone line by line again. Weight the review toward what no single milestone shows: business logic end to end (`checklist.md` section 3), security across the parts and their trust boundaries, how the milestones fit together, whether every "Done when" condition is met, the design's rules and the decided ADRs, and anything beyond the plan's scope.
 3. **Let the user decide.** Show all findings in one list, each with a suggested outcome: **fix now** (blockers, cheap should-fixes), **follow-up** (real but outside this feature, or too big now), **won't fix** (with a one-line reason). Fix nothing the user did not choose, and drop nothing quietly.
 4. **Fix** the chosen findings (see "Fixing findings"), then run all the checks and the feature's demo again.
 5. **Bring the docs in line.** The design matches the code (files, modules, interfaces, config, errors, limits). `docs/design/architecture.md` lists the area, if the project keeps one. The usage doc (`docs/features/<name>.md`) exists for a feature people use, and the README if it lists features. ADR statuses are right. No number, name or path is stated differently in two documents (the docs-set check in `spec-review`).

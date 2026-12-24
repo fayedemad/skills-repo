@@ -62,7 +62,7 @@ For a new feature that people use or operate, create `docs/features/<name>.md` f
 
 When the last task of a milestone is ticked:
 
-1. Verify the milestone, not only its tasks: run the project's full checks and the milestone's demo outcome (open the pages or run the commands, and look for errors). Report what passed and what you did not verify. Tick the plan steps that are now complete.
+1. Verify the milestone, not only its tasks. Write the demo check as an automated end-to-end test where the plan's testing strategy says so (`write-tests`), in the project, not a scratch folder; where it cannot be automated, write the manual steps in the feature doc. Then run the project's full checks, including the earlier end-to-end tests, and the milestone's demo outcome (open the pages or run the commands, and look for errors). Report what passed and what you did not verify. Tick the plan steps that are now complete.
 2. Run `review milestone <plan> <number>`. The milestone is not finished until its blockers are fixed; the other findings go into the handoff note as that skill says.
 3. Check the design against the code: every file, module, type, config entry and limit the milestone added or changed is in the design document (and a new area is in `docs/design/architecture.md`, if there is one). Fix the design before going on; a fact that is only in the plan's Changes log is a gap.
 4. Rewrite the handoff note (`handoff-notes`). It must say which plan and milestone finished or, if not finished, the exact state, what was verified and how, the review's findings left, gaps, decisions, and **Next: the first task of the next milestone, with its plan and file path**.

@@ -51,7 +51,7 @@ Use the cheapest level that can catch the bug:
 
 - **Unit**: one function or class, no real I/O. Fast; good for logic, calculations, parsing, edge cases.
 - **Integration**: several parts together with real dependencies where practical (a real test database, real files). Good for queries, wiring, serialization, and anything where the bug lives *between* parts.
-- **End-to-end**: the system as a user or client uses it. Slow and more fragile; keep a few for the most important flows, not for every edge case.
+- **End-to-end**: the system as a user or client uses it. Slow and more fragile; keep a few for the most important flows, not for every edge case. When a plan exists, its testing strategy names them: the acceptance checks for its "Done when" conditions and the milestone demos. Put them where it says, runnable with one command, and commit them; a demo script left in a scratch folder is lost to every later check.
 
 A healthy suite has many unit tests, a fair number of integration tests and a few end-to-end tests. Mocking a database to unit-test a query proves nothing about the query; that belongs in an integration test.
 

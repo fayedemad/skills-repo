@@ -69,7 +69,7 @@ Write only the sections the work type needs (see the table). For a feature, writ
    - **Logging**: what is logged and what must never be (passwords, tokens).
 
    For existing code, match its structure and patterns rather than inventing new ones.
-7. **Testing strategy**: what gets unit tests, what gets integration tests, what is checked by hand, and what test data is needed.
+7. **Testing strategy**: what gets unit tests, what gets integration tests, what is checked by hand, and what test data is needed. Name the end-to-end and acceptance tests: one for each "Done when" condition that can be automated, each milestone's demo as an automated check where practical, the tool that runs them and the folder they live in (committed with the code, never a scratch folder). Say which conditions stay manual and why.
 8. **Operations**: how it's deployed, scheduled jobs, monitoring and alerts, backups, expected cost.
 
 For a feature also cover: edge cases, errors, empty states, permissions, and whether it needs an on/off switch to ship safely.
