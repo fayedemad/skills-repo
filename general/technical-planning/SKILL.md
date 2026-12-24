@@ -86,7 +86,7 @@ The plan then keeps the goal, current state, a short design summary with the lin
 - Once a project has two or more design documents, keep a one-page system overview, `docs/design/architecture.md`: the parts of the app, one line each, with a link to the design that covers it and any rules that cross areas. Add a line when a design is added.
 - Never reopen a `done` plan for new work: write a new plan. A small fix needs no plan.
 - When documents disagree, the code, the designs and the ADRs are the truth. A done plan is not, and is not edited to agree (add a dated line under its `## Changes` only when it misleads).
-- State each number or limit once, in the design, with what it measures (for example "first-load JS of a lesson page, as `next build` reports it, under 150 kB"). Plans and tasks cite it instead of restating it.
+- State each number or limit once, in the design, with what it measures (for example "p95 latency of the search API, measured at the load balancer, under 300 ms"). Plans and tasks cite it instead of restating it.
 
 **Whys live in the decision records.** The design and the plan say what was chosen and cite the id. The options, trade-offs and reasons are written once, one file per decision in `docs/adr/`.
 
@@ -242,7 +242,7 @@ Tell the user where the file is and summarise the key decisions and the first mi
 
 ## After the plan
 
-Let the user approve or adjust the plan before building, unless they already said to go ahead. Set the status to `approved` when they do, and to `done` when every step is ticked. While building:
+Let the user approve or adjust the plan before building, unless they already said to go ahead. Set the status to `approved` when they do, and leave setting it to `done` to the build (`implement` closes it once the work is finished). While building:
 
 - Follow the steps in order and run each step's check.
 - Tick each step (`- [x]`) once its check passes, so the file always shows where things stand, even for a new session.
@@ -257,6 +257,6 @@ A plan is a tool, not a contract: changing it when you learn something is the po
 - `spec-review` checks the plan before presenting a large or risky one.
 - `spec-to-tasks` turns the build plan into a detailed task list or tickets, if the user wants one.
 - `write-tests` for steps that need tests; it ticks the step once tests pass.
-- `review-checklist` after a step or milestone, to check the change against its step and the plan's scope.
+- `implement` builds from the approved plan, milestone by milestone.
 - `decisions` when a design decision changes later, to record it and keep the plan, diagrams and task list consistent.
 - `planning` is for goals that are not about code.

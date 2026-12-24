@@ -1,7 +1,7 @@
 ---
 name: implement
-description: Use to build from an approved plan or task list, one task at a time, checking each before moving on. Use it when the user says implement, build, "do task 3", "next task", "continue the plan" or "/implement". Optional argument - a task id or title, "next" (default), "milestone" (optionally with a name or number), or "all". Also use it for "implement milestone 2", "do the next milestone" and "continue".
-argument-hint: "[task id or title | next | milestone [name or number] | all]"
+description: Use to build from an approved plan or task list, one task at a time, checking each before moving on. Use it when the user says implement, build, "do task 3", "next task", "continue the plan" or "/implement". Optional argument - a task id or title, "next" (default), "milestone" (optionally with a plan and a name or number), or "all". Also use it for "implement milestone 2", "implement price-alerts milestone 2", "do the next milestone" and "continue".
+argument-hint: "[task id or title | next | milestone [plan] [name or number] | all]"
 ---
 
 # Implement
@@ -9,6 +9,10 @@ argument-hint: "[task id or title | next | milestone [name or number] | all]"
 Build from `tech-plan-*.md`, `plan-*.md` or `tasks-*.md` one task at a time, so the file always shows where the work stands. Find the file by the rules in AGENTS.md ("Project docs"); plans are in `docs/plans/` and task lists in `docs/tasks/` by default. If there is no plan and the work is more than a small change, offer `technical-planning` first. For a one-line change, skip all of this and just make it and check it.
 
 ## Pick the work
+
+First choose the plan, by "Which plan and milestone" in AGENTS.md ("Project docs"): the plan named in the argument, else the one the handoff note names, else the only approved plan with unticked steps, else ask; with no answer, the approved plan changed most recently, said before any code is touched. Milestone numbers and task ids belong to one plan, so name both in every report, handoff note and commit message: "price-alerts M2", "price-alerts T05".
+
+Then the work inside that plan:
 
 - No argument or `next`: the first unticked task whose dependencies are ticked.
 - A task id or title: that task. If its dependencies are not done, say so and ask whether to do them first.
@@ -33,7 +37,7 @@ Before the first task of a milestone, or after a gap since the last session:
 
 1. Read the handoff note (`docs/HANDOFF.md`) if there is one. Treat it as a claim, not a fact.
 2. Check reality against it: version control state, and the project's test, type-check and build commands. If they disagree with the note (failing checks, files no one mentioned, work by another session), say so and ask before continuing.
-3. If the previous milestone's demo was never verified, say so and offer to verify it first.
+3. If the previous milestone's demo was never verified, say so and offer to verify it first. If its review was not done (the handoff note says so), run `review milestone` for it first.
 
 ## For each task
 
@@ -59,11 +63,12 @@ For a new feature that people use or operate, create `docs/features/<name>.md` f
 When the last task of a milestone is ticked:
 
 1. Verify the milestone, not only its tasks: run the project's full checks and the milestone's demo outcome (open the pages or run the commands, and look for errors). Report what passed and what you did not verify. Tick the plan steps that are now complete.
-2. Check the design against the code: every file, module, type, config entry and limit the milestone added or changed is in the design document (and a new area is in `docs/design/architecture.md`, if there is one). Fix the design before going on; a fact that is only in the plan's Changes log is a gap.
-3. Rewrite the handoff note (`handoff-notes`). It must say which milestone finished or, if not finished, the exact state, what was verified and how, gaps, decisions, and **Next: the first task of the next milestone, with its file path**.
-4. Ask whether to commit, and separately whether to push. Never do either unasked.
-5. **Stop here.** Do not start the next milestone in the same session when the project's rules say one milestone per session (AGENTS.md or the handoff note). Otherwise ask whether to continue. End with: "Start a new session and run /implement milestone."
+2. Run `review milestone <plan> <number>`. The milestone is not finished until its blockers are fixed; the other findings go into the handoff note as that skill says.
+3. Check the design against the code: every file, module, type, config entry and limit the milestone added or changed is in the design document (and a new area is in `docs/design/architecture.md`, if there is one). Fix the design before going on; a fact that is only in the plan's Changes log is a gap.
+4. Rewrite the handoff note (`handoff-notes`). It must say which plan and milestone finished or, if not finished, the exact state, what was verified and how, the review's findings left, gaps, decisions, and **Next: the first task of the next milestone, with its plan and file path**.
+5. Ask whether to commit, and separately whether to push. Never do either unasked.
+6. **Stop here.** Do not start the next milestone in the same session when the project's rules say one milestone per session (AGENTS.md or the handoff note). Otherwise ask whether to continue. End with: "Start a new session and run /implement milestone."
 
 ## When the work is done
 
-Set the plan's status line to `done`. Offer `review-checklist` on the whole change, then `commit-hygiene`. Do not commit unless asked. If a handoff note exists, update it (`handoff-notes`).
+When every step of the plan is ticked, run `review feature <plan>`. It reviews the whole change, settles the findings with the user, brings the docs in line, sets the plan to `done`, and handles commit and handoff. Do not set the plan to `done` here.

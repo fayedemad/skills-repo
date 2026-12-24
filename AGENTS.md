@@ -26,6 +26,7 @@ Skills save their documents in one layout, so every project looks the same and a
 | `NNNN-<topic>.md` (one lesson per file) | `docs/lessons/` | teachme |
 | `README.md` (index: one line per lesson) | `docs/lessons/` | teachme |
 | `HANDOFF.md` | `docs/` | handoff-notes |
+| `backlog.md` (follow-ups, one line each: date, what, why, link) | `docs/` | review (feature mode) |
 
 ### Saving
 
@@ -52,6 +53,18 @@ Skills save their documents in one layout, so every project looks the same and a
 - Look in the default folder first. Then look for variants: other names or letter case, the project root, and folders such as `docs/`, `notes/`, `adr/` or `specs/`.
 - If nothing fits, or several files could be the one, ask the user for the file name, a pattern (for example `docs/plans/*.md`) or the folder. Do not guess between candidates.
 - Once the user answers, use that name and place for the rest of the work and note it in the handoff note. If it should apply from now on, add it to the project's AGENTS.md.
+
+### Which plan and milestone
+
+Milestone numbers and task ids belong to one plan, so "milestone 1" alone can be ambiguous. Skills that work on a plan (`implement`, `review`) choose it in this order:
+
+1. The plan named in the request ("implement price-alerts milestone 2"). A partial name is fine when only one plan matches.
+2. The plan `docs/HANDOFF.md` names as being built now.
+3. The only plan whose status is `approved` and that has unticked steps.
+4. Several candidates, or none: ask, listing each candidate with its next milestone.
+5. No answer (an unattended run, or the user says "you pick"): the approved plan whose file changed most recently in version control. Say which plan and milestone you chose before changing anything.
+
+Then the milestone: the number given, or the first milestone of that plan with unticked steps. Write plan and milestone together everywhere (handoff notes, reports, commit messages): "price-alerts M2", "price-alerts T05", never a bare "M2".
 
 ## Command output
 

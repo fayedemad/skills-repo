@@ -22,7 +22,7 @@ Also find the goal behind the document (its own summary, a linked idea or ticket
 
 ## 2. Core checks (every document)
 
-1. **Contradictions**: two places that say different things about the same behavior, name, number, limit or flow, including the same limit measured two ways (for example "under 150 kB beyond the shared bundle" in one place and "150 kB first load" in another).
+1. **Contradictions**: two places that say different things about the same behavior, name, number, limit or flow, including the same limit measured two ways (for example "p95 under 300 ms at the load balancer" in one place and "300 ms in the browser" in another).
 2. **Gaps**: inputs, states, errors, permissions or limits that are never described. Ask "what happens when..." for empty, huge, duplicate, concurrent, unauthorized, offline and failed cases, and for the first-time and returning user.
 3. **Vague wording**: "fast", "secure", "simple", "user-friendly", "as needed", "etc.", "should". Each needs a number, an example, or a testable statement.
 4. **Untestable requirements**: if no one could tell whether it is met, it is not a requirement yet. Suggest the check that would make it testable.

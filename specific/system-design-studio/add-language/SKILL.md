@@ -94,7 +94,7 @@ Rules: problem first, then the fix, then trade-offs, exactly one `**Interview li
 ```
 npm test          # content test validates every lesson of every track, including the new one
 npm run typecheck
-npm run build     # lesson pages must stay under about 150 kB first load
+npm run build     # note the lesson page first-load size; over 250 kB is a warning (ADR-0021)
 ```
 
 Then open `/tracks/<id>/` and two lessons in a browser (or headless Edge as in earlier milestones): no console errors, the visual steps to its last frame, the quiz scores. For a JavaScript-runnable track also run one exercise and one `{{try}}` snippet.
