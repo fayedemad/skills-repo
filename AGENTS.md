@@ -35,6 +35,12 @@ Skills save their documents in one layout, so every project looks the same and a
 - Which place wins: what the user asks for now, then the project's own AGENTS.md, then a place the project already uses for that kind of file, then this table.
 - A project that already keeps these files elsewhere (for example in the root) keeps using that place. Ask once whether to move them into this layout. Do not move them without a yes.
 
+### Indexes
+
+- A folder gets an index (`README.md`, one line per file) only when it holds more than about 15 files, or when you need to see something its file names do not show (status, topic, date). `docs/adr/`, `docs/lessons/` and a feature's `docs/tasks/<name>/` have one; `docs/design/architecture.md` is the index of the designs.
+- Other folders have none: file names are the index, and a search gives status without a copy to keep up to date (for example `rg -m1 "Status" docs/plans`).
+- Update an index in the same change as the files it lists. A stale index is worse than none.
+
 ### One plan per change
 
 - A change has one plan. Compare different approaches inside it as options, and record the choice as a decision record in `docs/adr/`.
