@@ -31,7 +31,11 @@ For `milestone` and `all`, build the queue before touching code:
 2. Show the queue in one short list (ids, titles, order) and the milestone's demo outcome, then start. Do not wait for approval unless something is unclear or blocked.
 3. Run the tasks one after another with the steps in "For each task". After each task, print what is left ("Queue: T05, T06, T07 left"). The index is the real queue: a task is out of the queue when its box in the index is ticked, so a stopped queue resumes from the first unticked task there.
 4. Stop the queue at the first failure that two attempts did not fix, a conflict with the plan or a decision, a question only the user can answer, or when context is running low. At a stop, leave the exact state in the task file and the handoff note, and say how to resume.
-5. Independent tasks (∥) that are large and alike, such as batches of lessons, can be given to sub-agents, each with a self-contained brief and the task file as its spec. Check each result before ticking it.
+5. Sub-agents: each one starts from zero and pays a fixed start-up cost (system prompt, tools, rules) before it reads a line of the task, so give them work worth that cost.
+   - **Small tasks** (about an hour or less, a few files): build them in the main session, or send consecutive small tasks to **one** sub-agent as a batch it works through in order, ticking each in the index as it passes. Never one sub-agent per small task.
+   - **Large tasks**, or independent tasks (∥) that are large and alike, such as batches of lessons: one sub-agent each, in parallel where ∥ allows.
+   - Every brief is self-contained: the task files as the spec, and the exact design sections and code files to read, so the agent does not explore. Ask it to save test output to a file and report only the totals and failures.
+   - Check each result before ticking it.
 
 ## Start of a milestone
 
