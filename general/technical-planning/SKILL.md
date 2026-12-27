@@ -57,7 +57,7 @@ Write only the sections the work type needs (see the table). For a feature, writ
    - **Components**: a diagram, and for each component its responsibility, what it may call, and where its state lives.
    - **How components talk**: a table with one row per link: from, to, how (function call, HTTP, queue, file), sync or async, what data is passed, and what happens if the other side fails.
    - **Key flows**: numbered steps or a sequence diagram for the main success path and for the riskiest failure path. Not one per endpoint.
-3. **Stack**: for each real choice (language, framework, database, hosting, key libraries), give two or three genuine options with their main trade-off, recommend one, and say why. Prefer what the user already knows and what the project already uses unless there's a concrete reason not to. Record each choice as a decision record (a file in `docs/adr/`, see the `decisions` skill) with its options and reason. The design lists only what was chosen, with the decision id (for example "Express 5 (ADR-0001)"), never the reasons.
+3. **Stack**: for each real choice (language, framework, database, hosting, key libraries), give two or three genuine options with their main trade-off, recommend one, and say why. Prefer what the user already knows and what the project already uses unless there's a concrete reason not to. Record each significant choice as a decision record (a file in `docs/adr/`, see the `decisions` skill) with its options and reason. The design lists only what was chosen, with the decision id (for example "Express 5 (ADR-0001)"), never the reasons.
 4. **Data model**: the main entities, their fields and relationships, the storage choice, and indexes for the queries that matter. Note what needs migrating if data already exists.
 5. **Interfaces**: the contracts between components (API endpoints, function signatures, events, file formats), and every external service with its limits and failure behavior.
 6. **Code design**, detailed enough that a new developer knows where every new file goes and what it may import:
@@ -88,7 +88,7 @@ The plan then keeps the goal, current state, a short design summary with the lin
 - When documents disagree, the code, the designs and the ADRs are the truth. A done plan is not, and is not edited to agree (add a dated line under its `## Changes` only when it misleads).
 - State each number or limit once, in the design, with what it measures (for example "p95 latency of the search API, measured at the load balancer, under 300 ms"). Plans and tasks cite it instead of restating it.
 
-**Whys live in the decision records.** The design and the plan say what was chosen and cite the id. The options, trade-offs and reasons are written once, one file per decision in `docs/adr/`.
+**Whys live in the decision records, but only significant decisions get one.** An ADR is for a choice that is hard to undo or that someone could reasonably argue about later: architecture, stack, data model, protocols, security behavior, scope lines. The design and the plan say what was chosen and cite the id; the options, trade-offs and reasons are written once, one file per decision in `docs/adr/`. Judge by that test, not by topic: a code-design or tooling choice with real options and a consequence someone may question is an ADR; a stack choice with one obvious answer is not. Choices that fail the test (a field, helper or folder name, a default value, a UI control, something that simply follows from an earlier ADR) get no ADR: write them in the design where they apply, with the reason in one line. If in doubt, ask "would undoing this be expensive, or would a reviewer or new teammate push back?" If not, it is a design note.
 
 ### Decide with the user, not for them
 
@@ -108,7 +108,7 @@ A section like architecture or data model is not one decision but several. Never
 
 **Draft mode: full design, then review.** Best when the user wants speed or a complete picture first. Write every section of the design, but make every choice visible and reviewable rather than baked in:
 
-- Each decision gets its own file in `docs/adr/` with its options, the main trade-off of each, your pick and why, and status "proposed".
+- Each significant decision gets its own file in `docs/adr/` with its options, the main trade-off of each, your pick and why, and status "proposed".
 - Diagrams and schemas mark which boxes or tables depend on which proposed decision (for example, "Redis (ADR-0008)").
 - Nothing is marked "decided" until the user has reviewed it.
 
@@ -116,7 +116,7 @@ Then present the decisions for review, ordered by how hard they are to change la
 
 **Quick mode: single check-in.** For slim designs where most choices follow the existing system. Write the design, then show only the decisions that are hard to change later, with your recommendation, and ask the user to confirm or change them. Skip even this only when there is one obviously right answer, or the user already decided or told you to go ahead.
 
-**In every mode:** record each decision in its own file in `docs/adr/` with its reason; when the user decides, set its status to "decided". If an answer conflicts with a requirement or an earlier decision, say so before recording it. If the user asks "why" or pushes back, explain or reconsider; that conversation is the point. Choices with an obvious default (pinned versions, env-based config) are stated as defaults in passing rather than asked; the user can still object. For a new system, start the plan file early (goal, quality requirements, decisions so far) and fill it in as decisions are made, so progress survives a new session.
+**In every mode:** record each significant decision in its own file in `docs/adr/` with its reason; when the user decides, set its status to "decided". Small choices still go to the user when they are really theirs, but they are recorded as one-line notes in the design, not as ADRs (see "Whys live in the decision records"). If an answer conflicts with a requirement or an earlier decision, say so before recording it. If the user asks "why" or pushes back, explain or reconsider; that conversation is the point. Choices with an obvious default (pinned versions, env-based config) are stated as defaults in passing rather than asked; the user can still object. For a new system, start the plan file early (goal, quality requirements, decisions so far) and fill it in as decisions are made, so progress survives a new session.
 
 No build plan until the decisions it depends on are decided: every step rests on them, so a disagreement found now costs one message.
 
