@@ -19,6 +19,7 @@ Short always-on rules are in `AGENTS.md`. Longer procedures are the skills below
       review/                  review code: after each milestone, the whole feature, or on request
       write-tests/             tests that fail when the code is wrong
       qa-test-planner/         QA test plans, manual test cases, regression suites, bug reports (third-party: softaworks/agent-toolkit, MIT)
+      e2e-testing/             run browser tests through Playwright MCP, report pass/fail with evidence, track flaky tests (third-party: mhylle/claude-skills-collection, MIT)
       implement/               build from the plan one task at a time, or a whole milestone as a queue with a handoff note at the end (/implement [task|next|milestone|all])
       local-env/               run, reset, verify and extend a local container stack
       install-missing-tool/    detect the system, ask, install and verify a missing tool
