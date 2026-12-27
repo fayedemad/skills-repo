@@ -12,6 +12,8 @@ Build from `tech-plan-*.md`, `plan-*.md` or `tasks-*.md` one task at a time, so 
 
 First choose the plan, by "Which plan and milestone" in AGENTS.md ("Project docs"): the plan named in the argument, else the one the handoff note names, else the only approved plan with unticked steps, else ask; with no answer, the approved plan changed most recently, said before any code is touched. Milestone numbers and task ids belong to one plan, so name both in every report, handoff note and commit message: "price-alerts M2", "price-alerts T05".
 
+Then read where the work stands. With a tasks folder, read its index (`docs/tasks/<name>/README.md`) and nothing else to pick the work: it holds every task's box and every milestone's status. Open a task file only for the task you are about to build. With a single tasks file, that file is the index; with no tasks file, the plan's steps are.
+
 Then the work inside that plan:
 
 - No argument or `next`: the first unticked task whose dependencies are ticked.
@@ -27,7 +29,7 @@ For `milestone` and `all`, build the queue before touching code:
 
 1. List the milestone's unticked tasks and put them in order: dependencies first, then the ones marked ∥ or ★ as the plan says, then by risk. A task whose dependency is in another milestone that is not done blocks the queue: say so.
 2. Show the queue in one short list (ids, titles, order) and the milestone's demo outcome, then start. Do not wait for approval unless something is unclear or blocked.
-3. Run the tasks one after another with the steps in "For each task". After each task, print what is left ("Queue: T05, T06, T07 left"). The tasks file is the real queue: a task is out of the queue when it is ticked, so a stopped queue resumes from the first unticked task.
+3. Run the tasks one after another with the steps in "For each task". After each task, print what is left ("Queue: T05, T06, T07 left"). The index is the real queue: a task is out of the queue when its box in the index is ticked, so a stopped queue resumes from the first unticked task there.
 4. Stop the queue at the first failure that two attempts did not fix, a conflict with the plan or a decision, a question only the user can answer, or when context is running low. At a stop, leave the exact state in the task file and the handoff note, and say how to resume.
 5. Independent tasks (∥) that are large and alike, such as batches of lessons, can be given to sub-agents, each with a self-contained brief and the task file as its spec. Check each result before ticking it.
 
@@ -45,7 +47,7 @@ Before the first task of a milestone, or after a gap since the last session:
 2. If the task is vague or the criteria cannot be checked, ask one short question (`ask-before-assuming`). Do not guess at something that is the user's to decide.
 3. Make the smallest change that meets the criteria. Put new files where the design's folder structure says and follow its dependency rules. Work through its subtasks (nested checkboxes) in order. Follow `write-tests` when the task adds or changes behavior.
 4. Run the task's check, and the existing tests for what you touched. Report what you ran and the result.
-5. Tick the task, and its subtasks, only after the check passes. When a tasks file is used, also tick the plan step once all its tasks are ticked. If it fails, fix it. After two failed attempts, stop and rethink the cause (AGENTS.md).
+5. Tick the task only after the check passes, in the index (the tasks folder's `README.md`, or the single tasks file). That box is the task's status; do not keep a second status in the task file. When a tasks file is used, also tick the plan step once all its tasks are ticked. Set the milestone's status line to `in progress` when its first task is ticked. If it fails, fix it. After two failed attempts, stop and rethink the cause (AGENTS.md).
 6. Say in one or two lines what changed and what comes next.
 
 ## When to stop
@@ -62,7 +64,7 @@ For a new feature that people use or operate, create `docs/features/<name>.md` f
 
 When the last task of a milestone is ticked:
 
-1. Verify the milestone, not only its tasks. Write the demo check as an automated end-to-end test where the plan's testing strategy says so (`write-tests`), in the project, not a scratch folder; where it cannot be automated, write the manual steps in the feature doc. Then run the project's full checks, including the earlier end-to-end tests, and the milestone's demo outcome (open the pages or run the commands, and look for errors). Report what passed and what you did not verify. Tick the plan steps that are now complete.
+1. Verify the milestone, not only its tasks. Write the demo check as an automated end-to-end test where the plan's testing strategy says so (`write-tests`), in the project, not a scratch folder; where it cannot be automated, write the manual steps in the feature doc. Then run the project's full checks, including the earlier end-to-end tests, and the milestone's demo outcome (open the pages or run the commands, and look for errors). Report what passed and what you did not verify. Tick the plan steps that are now complete, and set the milestone's status line in the index to `done, demo verified <date>` (or `done, demo not verified` with the reason).
 2. Run `review milestone <plan> <number>`. The milestone is not finished until its blockers are fixed; the other findings go into the handoff note as that skill says.
 3. Check the design against the code: every file, module, type, config entry and limit the milestone added or changed is in the design document (and a new area is in `docs/design/architecture.md`, if there is one). Fix the design before going on; a fact that is only in the plan's Changes log is a gap.
 4. Rewrite the handoff note (`handoff-notes`). It must say which plan and milestone finished or, if not finished, the exact state, what was verified and how, the review's findings left, gaps, decisions, and **Next: the first task of the next milestone, with its plan and file path**.

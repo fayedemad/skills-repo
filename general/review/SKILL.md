@@ -53,7 +53,7 @@ Run after the milestone's demo is verified.
 
 Run when every step of the plan is ticked.
 
-1. **Ready?** Every step and task is ticked and the last milestone's demo was verified; the project's checks pass now. If not, stop and say what is left.
+1. **Ready?** Every step is ticked in the plan and the last milestone's demo was verified; with a tasks file, every task is ticked in its index and every milestone's status line there says `done, demo verified`; the project's checks pass now. If not, stop and say what is left.
 2. **Review the whole change.** Who reviews: by step 3 of "How every review works". Run every acceptance and end-to-end test; a "Done when" condition with no automated check, and no stated reason to stay manual, is a finding. Start from the "Review findings left" lists in the handoff notes and the plan's Changes log. Do not review each milestone line by line again. Weight the review toward what no single milestone shows: business logic end to end (`checklist.md` section 3), security across the parts and their trust boundaries, how the milestones fit together, whether every "Done when" condition is met, the design's rules and the decided ADRs, and anything beyond the plan's scope.
 3. **Let the user decide.** Show all findings in one list, each with a suggested outcome: **fix now** (blockers, cheap should-fixes), **follow-up** (real but outside this feature, or too big now), **won't fix** (with a one-line reason). Fix nothing the user did not choose, and drop nothing quietly.
 4. **Fix** the chosen findings (see "Fixing findings"), then run all the checks and the feature's demo again.
