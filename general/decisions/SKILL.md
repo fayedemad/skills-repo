@@ -14,7 +14,7 @@ One decision, one file: `docs/adr/NNNN-<short-title>.md`, numbered 0001, 0002 an
 Look for an existing log first, under other names and folders too (a `DECISIONS.md`, `adr/`, `docs/decisions/`, a decisions section in the plan). A project that already has one keeps it; offer once to move it into `docs/adr/` and do not move it without a yes. If there is none, create `docs/adr/` at the default place. If several places could be the log, ask which one it is. Each decision is written in its own file only. Plans, designs, handoff notes and task lists cite its id (`ADR-0004`) and do not repeat it.
 
     # ADR-0012 Use a queue between intake and processing
-    Status: decided | proposed | superseded by ADR-0020
+    Status: decided | proposed | superseded by ADR-0020 | retired (not a real decision, see <design>)
     Date: 2026-01-15
     Options: direct call (simple, blocks intake); queue (decouples, one more part); batch job (cheap, slow)
     Choice: queue
@@ -28,6 +28,7 @@ Rules:
 2. Give the reason in one line. Without a reason, nobody can fairly reconsider the decision later.
 3. Record who decided. A proposal of yours stays "proposed" until the user confirms it.
 4. Do not rewrite a past decision. To change one, add a new file and mark the old one "superseded by ADR-xxxx" in its Status line and in the index. The Status line is the only thing you edit in an old file.
+   An existing record that fails the test in rule 7 (a feature detail or a requirement, not a real decision) is retired, not deleted or renumbered, because other documents link to it. Set its Status to "retired (<date>): not an architectural decision. The choice and its reason are in <design or plan link>. Before: <old status>", move its one-line reason into that design if it is not already there, mark it `retired` in the index, and stop citing it as a decision in designs. Retire only with the user's yes.
 5. Check the index before suggesting something. If it was already decided or rejected, say so and give the id.
 6. Keep each file short, under about 25 lines. It holds the outcome. The discussion belongs somewhere else.
 7. Write an ADR only when all three hold: (a) it is a choice, not a requirement (if the user asked for it, or a requirement or earlier ADR settles it, it goes in the goal or design); (b) there are at least two options a competent engineer would really pick, not a weak option invented to fill the list; (c) it is expensive to reverse (stored data or a widely used format, URLs or a public contract, a dependency or framework, the architecture, a project-wide rule). "Someone might argue about it" alone is not enough. Feature contents (algorithms, settings, fields), defaults and thresholds, UI behavior, a flag on one module, a choice that follows from an earlier ADR, and a spike that confirms the plan are not ADRs, even when the user picked between options: they go in the design as a one-line note where they apply. When the user reports a decision that fails this test, record it as that note and say so in one line.
