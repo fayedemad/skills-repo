@@ -19,7 +19,7 @@ Then the work inside that plan:
 - No argument or `next`: the first unticked task whose dependencies are ticked.
 - A task id or title: that task. If its dependencies are not done, say so and ask whether to do them first.
 - `milestone`, `milestone <name or number>`, or "the next milestone": every unticked task of that milestone, as a queue (see below). With no name, the first milestone that has an unticked task.
-- `all`: every remaining task, as a queue, milestone after milestone. It still stops at each milestone boundary (see "Finish a milestone").
+- `all`, or several milestones named together: every remaining task of those milestones, as an orchestrated run (see "Orchestrated run"), milestone after milestone.
 
 If the argument matches nothing or several tasks, list the candidates and ask.
 
@@ -33,9 +33,24 @@ For `milestone` and `all`, build the queue before touching code:
 4. Stop the queue at the first failure that two attempts did not fix, a conflict with the plan or a decision, a question only the user can answer, or when context is running low. At a stop, leave the exact state in the task file and the handoff note, and say how to resume.
 5. Sub-agents: each one starts from zero and pays a fixed start-up cost (system prompt, tools, rules) before it reads a line of the task, so give them work worth that cost.
    - **Small tasks** (about an hour or less, a few files): build them in the main session, or send consecutive small tasks to **one** sub-agent as a batch it works through in order, ticking each in the index as it passes. Never one sub-agent per small task.
-   - **Large tasks**, or independent tasks (∥) that are large and alike, such as batches of lessons: one sub-agent each, in parallel where ∥ allows.
+   - **Large tasks**, including independent tasks (∥) that are large and alike, such as batches of lessons: **one** sub-agent for the milestone, working through them in order. Split them between several sub-agents only when the user asks, or when the work does not fit one agent's context; say so before launching.
    - Every brief is self-contained: the task files as the spec, and the exact design sections and code files to read, so the agent does not explore. Ask it to save test output to a file and report only the totals and failures.
    - Check each result before ticking it.
+
+## Orchestrated run
+
+For `all` or several milestones. The main session orchestrates and keeps its own context small: it does not write the code, it briefs, checks and decides. Model names below are for Claude Code; other tools use their nearest equivalents.
+
+1. At the start, show the milestones in order with their demo outcomes, and ask once whether to commit after each milestone, and separately whether to push. Without a yes, leave the changes uncommitted.
+2. For each milestone, in order:
+   - **Build.** One sub-agent (Sonnet) builds the whole milestone from a self-contained brief: the task files as the spec, the design sections and code files to read, the project's check commands, and any setup the handoff note names (for example a scratch build folder or a browser-test helper). It follows "For each task" and steps 1 and 3 of "Finish a milestone", ticks tasks in the index as they pass, saves test output to files, and reports what it changed, the check totals, what it could not verify, and any question it could not settle. One milestone, one build sub-agent: split a milestone between several only when the user asks, or when it does not fit one agent's context, and say so before launching.
+   - **Verify.** The main session reruns the project's checks itself (exit codes and totals, not full output) and spot-reads the diff. It never ticks a milestone on a report alone.
+   - **Review.** A fresh sub-agent that did not write the code runs `review milestone <plan> <number>` on the diff: Sonnet by default, Opus for risky changes (data loss, security, money).
+   - **Decide.** The main session settles the findings. A blocker goes back to a build sub-agent with the finding as its brief, then Verify and Review again for that fix. A question only the user can answer stops the run. Then the main session checks the design against the code (step 3 of "Finish a milestone"), rewrites the handoff note, commits and pushes as agreed in step 1, and starts the next milestone.
+3. Sub-agents cannot ask the user. A sub-agent that hits a question reports it and stops; the main session asks the user, or decides when the answer is not the user's to give.
+4. Stop the run as in step 4 of "The queue". The handoff note is rewritten after every milestone, so a stopped run resumes from the first unticked task in the index.
+5. A project rule of "one milestone per session" means one milestone per build sub-agent in an orchestrated run. The main session may run several milestones while its own context stays small; when it grows large, stop at the next milestone boundary and hand off.
+6. After the last milestone, run `review feature <plan>` with a fresh sub-agent on Opus for the whole-change review; the main session settles its findings with the user.
 
 ## Start of a milestone
 
@@ -72,8 +87,8 @@ When the last task of a milestone is ticked:
 2. Run `review milestone <plan> <number>`. The milestone is not finished until its blockers are fixed; the other findings go into the handoff note as that skill says.
 3. Check the design against the code: every file, module, type, config entry and limit the milestone added or changed is in the design document (and a new area is in `docs/design/architecture.md`, if there is one). Fix the design before going on; a fact that is only in the plan's Changes log is a gap.
 4. Rewrite the handoff note (`handoff-notes`). It must say which plan and milestone finished or, if not finished, the exact state, what was verified and how, the review's findings left, gaps, decisions, and **Next: the first task of the next milestone, with its plan and file path**.
-5. Ask whether to commit, and separately whether to push. Never do either unasked.
-6. **Stop here.** Do not start the next milestone in the same session when the project's rules say one milestone per session (AGENTS.md or the handoff note). Otherwise ask whether to continue. End with: "Start a new session and run /implement milestone."
+5. Ask whether to commit, and separately whether to push. Never do either unasked. In an orchestrated run, use the answers given at its start.
+6. **Stop here**, unless this is an orchestrated run, which goes on to its next milestone. Do not start the next milestone in the same session when the project's rules say one milestone per session (AGENTS.md or the handoff note). Otherwise ask whether to continue. End with: "Start a new session and run /implement milestone."
 
 ## When the work is done
 
