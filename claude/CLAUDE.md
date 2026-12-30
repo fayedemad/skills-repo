@@ -13,24 +13,16 @@ Repo: C:/Users/Fayed/projects/personal/skills-repo (ignore any other clone of it
 - If the two copies already differ, show me the difference and ask which one wins.
 - Leave ~/.claude/skills/synced alone; claude.ai manages it.
 
-## Models and sub-agents
+## Models
 
-Delegate only when the task is big enough to be worth it: a sub-agent starts from zero and costs extra. Do quick things yourself.
+The general sub-agent rules are in AGENTS.md ("Sub-agents"). Its model tiers map to: strongest = Opus, mid-tier = Sonnet, cheapest = Haiku.
 
-| Work | Who does it |
-|---|---|
-| Talking with me, decisions, small edits | main session |
-| Planning and design (technical-planning, planning, decisions) | Opus: the main session when it runs on Opus, otherwise a sub-agent on Opus |
-| Searching: many files, long logs, web research (for example for teachme) | sub-agent on Haiku |
-| Implementing an agreed plan step, writing tests | sub-agent on Sonnet |
-| Reviewing a change | main session while its context is small or medium; a sub-agent on Sonnet when the context is large; Opus only for very risky changes (data loss, security, money) or when I ask |
-| Hard bugs | sub-agent on Opus with fresh context |
-
-Give each sub-agent a self-contained brief, and check its result before reporting it as done.
+- Planning and design (technical-planning, planning, decisions): the main session when it runs on Opus, otherwise a sub-agent on Opus.
+- Reviews: Opus for very risky changes (data loss, security, money), a feature's final review, or when I ask; otherwise Sonnet.
 
 ### Do it here or delegate
 
-Before work that is more than a few small edits, say in one line whether you will do it here or delegate it, and why, so I can overrule it. Decide by the size of the work and the main session's model, not by counting steps: step estimates come out 3 to 4 times too low.
+Decide by the size of the work and the main session's model, not by counting steps: step estimates come out 3 to 4 times too low.
 
 - Main session on Opus: delegate to a sub-agent on Sonnet when the work means writing about 5 or more files or running a full test, typecheck and build cycle. It costs about 35 to 50% less, and the saving grows with the main session's context.
 - Main session on Sonnet, early in a session (context around 50k): do it here. Delegating to another Sonnet costs more.

@@ -99,6 +99,17 @@ Keep large command output out of the conversation, but never at the cost of miss
 - Reproduce the problem and find the root cause before fixing. Do not add retries, catches or defaults only to hide an error.
 - If two fix attempts fail, stop and rethink the cause instead of trying a third patch.
 
+## Sub-agents
+
+For tools that can start sub-agents.
+
+- Delegate only when the work is big enough to be worth it: a sub-agent starts from zero and costs extra. Do quick things yourself.
+- Before work bigger than a few small edits, say in one line whether you will do it here or delegate it, and why, so the user can overrule it.
+- Match the model to the work. Strongest: planning, design, hard bugs, risky reviews and a feature's final review. Mid-tier: building agreed steps, writing tests, most reviews. Cheapest: searching many files, long logs and web pages; it returns the answer with its sources, not the raw pages. Each tool maps these tiers to its own models.
+- Give each sub-agent a self-contained brief, and check its result before reporting it as done.
+- The agent that built a change does not review it: the main session or a fresh sub-agent does.
+- Several milestones in one go run as an orchestrated run (`general/implement`, "Orchestrated run").
+
 ## Bash commands
 
 Prefer these over defaults when available. Fall back silently if missing.
