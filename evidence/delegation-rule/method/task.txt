@@ -1,0 +1,6 @@
+Task: add Frontend lesson 7, "HTTP caching" (Cache-Control directives, ETag and conditional requests, browser vs CDN caches, cache busting with hashed file names), following the frontend-track tech plan and the style of lessons 1 to 6.
+- Write content/frontend/07-http-caching.md.
+- Add an interactive visual for it in a new file lib/viz/fe-cache.ts and register it in lib/viz/index.ts the way fe-perf and fe-load are registered.
+- Add tests in tests/viz-fe-cache.test.ts.
+- npm test, npm run typecheck and npm run build must all pass.
+Do not commit, do not write a handoff note, and do not tick plan or task files. When done, reply with a short summary of what you made and the check results.

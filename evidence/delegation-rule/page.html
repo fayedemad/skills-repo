@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delegation rule pilot</title>
+<meta name="claude:search" content="Results of a 25-run test comparing five ways to run the same coding task with Claude Code: Opus or Sonnet as the main session, doing the work itself or delegating to a Sonnet sub-agent, or deciding with an estimation rule, at two starting context sizes. Bar charts of cost, tokens by model, context growth and time with a tick for each run, on a dark blue page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--band:#0d2c4c;--ink:#f3f7fb;--soft:#a9bdd1;--line:#24466b;--sky:#8fd3ff;--pink:#ff5c8a;--opus:#338ced;--son:#e76624}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:40px 0 14px}
+h2{font-weight:600;font-size:22px;line-height:1.2;margin:0 0 6px}
+h3{font-weight:600;font-size:15px;color:var(--sky);margin:18px 0 8px}
+p{max-width:72ch;margin:0 0 12px;color:var(--soft)}
+p b,li b{color:var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;margin:24px 0 8px}
+.fig{background:var(--band);padding:16px 18px;border-radius:6px}
+.fig .n{font-size:38px;font-weight:300;line-height:1.1}
+.fig .t{font-size:14px;color:var(--soft)}
+.fig .n em{font-style:normal;color:var(--pink)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--soft);margin:10px 0 4px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .tk{width:2px;height:14px;background:var(--ink);border-radius:0}
+.bars{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 7.5em;gap:12px;align-items:center}
+.nm{font-size:14px;line-height:1.3}
+.track{position:relative;display:flex;gap:2px;height:22px}
+.seg{height:100%}
+.seg:first-of-type{border-radius:4px 0 0 4px}.seg:last-of-type{border-radius:0 4px 4px 0}.seg:only-of-type{border-radius:4px}
+.tick{position:absolute;top:-3px;width:2px;height:28px;background:var(--ink);margin-left:-1px}
+.val{font-variant-numeric:tabular-nums;text-align:right;font-size:15px;line-height:1.2}
+.val small{display:block;color:var(--soft);font-size:13px}
+#tip{position:fixed;pointer-events:none;background:#04172b;border:1px solid var(--line);color:var(--ink);font-size:13px;padding:6px 9px;border-radius:5px;display:none;z-index:9;max-width:280px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13px}
+th:first-child,td:first-child,td.l,th.l{text-align:left}
+td.l{color:var(--soft);font-size:14px;max-width:46ch}
+.ok{color:#7be08c}
+ul{padding-left:20px;max-width:75ch;color:var(--soft)}li{margin:6px 0}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 6.5em}.row .track{grid-column:1/-1;grid-row:2}table{font-size:13px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<main>
+<h1>With Opus in charge, delegating to Sonnet cut cost by about 35–50%. The rule chose to delegate in 5 of 6 runs, but undercounted the work by 3–4 times.</h1>
+<p>25 runs of the same task: Frontend lesson 7, its visual, tests and registration. That's 5 ways of working × 2 starting context sizes, 3 repeats each (the 5 pilot runs are the first repeat at the large start). Every run worked in a throwaway copy of the project, and <b>all 25 passed test, typecheck and build</b>. Small start is about 45k tokens (Claude Code's own system prompt and tools), large start is about 145k.</p>
+<div class="figs" id="figs"></div>
+
+<section>
+<h2>Cost per run</h2>
+<p>US dollars as the Claude Code CLI reports them, sub-agents included. Bar = average over 3 runs, split by model; each white tick = one run. The padding sessions for the large start are excluded: about $0.97 on Opus and $0.49 on Sonnet each.</p>
+<div class="legend"><span><i style="background:var(--opus)"></i>Opus</span><span><i style="background:var(--son)"></i>Sonnet</span><span><i class="tk"></i>one run</span></div>
+<div id="cost"></div>
+</section>
+
+<section>
+<h2>Tokens processed per run</h2>
+<p>Input, including cache reads and writes, plus output. Delegating moves tokens from Opus to Sonnet. With Opus in charge the total also fell; with Sonnet in charge, delegating at the small start raised it (the agent re-reads what it needs).</p>
+<div class="legend"><span><i style="background:var(--opus)"></i>Opus</span><span><i style="background:var(--son)"></i>Sonnet</span><span><i class="tk"></i>one run</span></div>
+<div id="tok"></div>
+</section>
+
+<section>
+<h2>How much the main session's context grew</h2>
+<p>Tokens added to the main session between its first and last request: what this work leaves behind for the rest of the session. Bar = median.</p>
+<div id="ctx"></div>
+</section>
+
+<section>
+<h2>Wall-clock time</h2>
+<p>Minutes per run, median. Three runs had silent pauses over 2 minutes, likely network stalls; time above a 60-second allowance per pause is removed (5.6, 2.3 and 1.2 minutes).</p>
+<div id="time"></div>
+</section>
+
+<section>
+<h2>How the rule did</h2>
+<p><b>The decision was right; the step count was not.</b> With Opus in charge, delegating was cheaper at both sizes, and the rule delegated in 5 of 6 runs. Its estimate of 9–12 steps compares to 23–47 actual turns (main session plus agent).</p>
+<p>In the one run where it chose to do the work itself (large start, run 3), it reasoned that the files were already in its context and an agent would have to re-read about 40k of them. That run cost $2.55, about the same as delegating ($2.18–2.68) and far below option A ($3.82–5.03).</p>
+<div class="scroll"><table id="rule"></table></div>
+</section>
+
+<section>
+<h2>What the numbers say</h2>
+<ul id="find"></ul>
+<h3>What this test does not show</h3>
+<ul>
+<li><b>Quality beyond pass/fail.</b> All 25 passed the checks; the diffs have not been graded blind. More tests or lines is not better by itself.</li>
+<li>One task (a lesson of about 300–700 lines) and two context sizes. A small fix, or a session at 300k+, may come out differently.</li>
+<li>Three runs per cell. Differences under about 15% (for example E against D at the large start) are within the spread.</li>
+<li>Dollar figures are API prices. On a Pro or Max plan they stand for usage limits, not charges.</li>
+</ul>
+</section>
+<p style="padding:24px 0;font-size:13px">Runs on 28–29 Dec 2026 · Claude Code 2.1.318 · claude-opus-5-5 and claude-sonnet-5-5 · Total for the experiment: about $63.50 at API prices.</p>
+</main>
+<div id="tip"></div>
+<script>
+{
+const R=[{"id":"A-large-r1","opt":"A","size":"large","rep":"r1","cost":4.032629600000001,"minutes":6.85,"cliMinutes":6.80875,"stallMin":0,"opus":{"tokens":5360188,"output":38924,"cost":4.0324752},"sonnet":{"tokens":0,"output":0,"cost":0},"ctxStart":144019,"ctxEnd":189045,"ctxGrowth":45026,"mainTurns":29,"delegated":false,"agents":[],"pass":true,"tests":626,"lines":473,"estimate":null},{"id":"A-large-r2","opt":"A","size":"large","rep":"r2","cost":5.030529699999999,"minutes":9.483333333333333,"cliMinutes":9.460166666666666,"stallMin":2.311383333333333,"opus":{"tokens":7125967,"output":62613,"cost":5.030374799999999},"sonnet":{"tokens":0,"output":0,"cost":0},"ctxStart":144017,"ctxEnd":220931,"ctxGrowth":76914,"mainTurns":35,"delegated":false,"agents":[],"pass":true,"tests":624,"lines":671,"estimate":null},{"id":"A-large-r3","opt":"A","size":"large","rep":"r3","cost":3.8247473,"minutes":5.266666666666667,"cliMinutes":5.2405,"stallMin":0,"opus":{"tokens":5352184,"output":32934,"cost":3.8245924},"sonnet":{"tokens":0,"output":0,"cost":0},"ctxStart":144022,"ctxEnd":181504,"ctxGrowth":37482,"mainTurns":30,"delegated":false,"agents":[],"pass":true,"tests":620,"lines":371,"estimate":null},{"id":"A-small-r1","opt":"A","size":"small","rep":"r1","cost":2.0349204999999997,"minutes":6.016666666666667,"cliMinutes":5.970633333333334,"stallMin":0,"opus":{"tokens":2979251,"output":33467,"cost":2.034763},"sonnet":{"tokens":0,"output":0,"cost":0},"ctxStart":44610,"ctxEnd":127208,"ctxGrowth":82598,"mainTurns":27,"delegated":false,"agents":[],"pass":true,"tests":621,"lines":452,"estimate":null},{"id":"A-small-r2","opt":"A","size":"small","rep":"r2","cost":2.3068492999999997,"minutes":5.766666666666667,"cliMinutes":5.719116666666666,"stallMin":0,"opus":{"tokens":3223185,"output":33467,"cost":2.3066917999999994},"sonnet":{"tokens":0,"output":0,"cost":0},"ctxStart":44355,"ctxEnd":128103,"ctxGrowth":83748,"mainTurns":29,"delegated":false,"agents":[],"pass":true,"tests":623,"lines":435,"estimate":null},{"id":"A-small-r3","opt":"A","size":"small","rep":"r3","cost":2.9955655,"minutes":8.266666666666667,"cliMinutes":8.241116666666667,"stallMin":1.1636166666666667,"opus":{"tokens":4836772,"output":53426,"cost":2.995408},"sonnet":{"tokens":0,"output":0,"cost":0},"ctxStart":44611,"ctxEnd":157744,"ctxGrowth":113133,"mainTurns":38,"delegated":false,"agents":[],"pass":true,"tests":627,"lines":570,"estimate":null},{"id":"B-large-r1","opt":"B","size":"large","rep":"r1","cost":2.5147992,"minutes":13.033333333333333,"cliMinutes":12.9901,"stallMin":5.627883333333333,"opus":{"tokens":2158711,"output":10167,"cost":1.7280723999999998},"sonnet":{"tokens":1771402,"output":22844,"cost":0.7865724},"ctxStart":145425,"ctxEnd":167651,"ctxGrowth":22226,"mainTurns":12,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":24,"peak":83513}],"pass":true,"tests":623,"lines":343,"estimate":null},{"id":"B-large-r2","opt":"B","size":"large","rep":"r2","cost":2.6753644000000003,"minutes":5.433333333333334,"cliMinutes":5.394583333333333,"stallMin":0,"opus":{"tokens":2416195,"output":13729,"cost":1.8825913999999997},"sonnet":{"tokens":2438377,"output":28212,"cost":0.7926181000000001},"ctxStart":145414,"ctxEnd":179331,"ctxGrowth":33917,"mainTurns":13,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":24,"peak":112248}],"pass":true,"tests":626,"lines":428,"estimate":null},{"id":"B-large-r3","opt":"B","size":"large","rep":"r3","cost":2.659617699999999,"minutes":5.7,"cliMinutes":5.6528833333333335,"stallMin":0,"opus":{"tokens":2421908,"output":13684,"cost":1.9161646},"sonnet":{"tokens":2157818,"output":30366,"cost":0.7432981999999998},"ctxStart":145407,"ctxEnd":177933,"ctxGrowth":32526,"mainTurns":13,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":27,"peak":94498}],"pass":true,"tests":626,"lines":400,"estimate":null},{"id":"B-small-r1","opt":"B","size":"small","rep":"r1","cost":1.7208851000000003,"minutes":7.016666666666667,"cliMinutes":6.967966666666666,"stallMin":0,"opus":{"tokens":1711636,"output":10068,"cost":1.0096146},"sonnet":{"tokens":1812227,"output":29360,"cost":0.7111072999999999},"ctxStart":47364,"ctxEnd":89093,"ctxGrowth":41729,"mainTurns":22,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":21,"peak":99644}],"pass":true,"tests":625,"lines":429,"estimate":null},{"id":"B-small-r2","opt":"B","size":"small","rep":"r2","cost":1.3533719000000002,"minutes":6.65,"cliMinutes":6.587883333333333,"stallMin":0,"opus":{"tokens":1013981,"output":8196,"cost":0.7432102},"sonnet":{"tokens":1677147,"output":23988,"cost":0.6099985000000001},"ctxStart":47366,"ctxEnd":75741,"ctxGrowth":28375,"mainTurns":15,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":23,"peak":85300}],"pass":true,"tests":624,"lines":395,"estimate":null},{"id":"B-small-r3","opt":"B","size":"small","rep":"r3","cost":1.7493762000000002,"minutes":7.066666666666666,"cliMinutes":7.018416666666667,"stallMin":0,"opus":{"tokens":1160278,"output":9246,"cost":0.8178449999999999},"sonnet":{"tokens":2703493,"output":38057,"cost":0.9313680000000002},"ctxStart":47618,"ctxEnd":86475,"ctxGrowth":38857,"mainTurns":16,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":28,"peak":118397}],"pass":true,"tests":630,"lines":549,"estimate":null},{"id":"C-large-r1","opt":"C","size":"large","rep":"r1","cost":2.631918599999999,"minutes":6.266666666666667,"cliMinutes":6.236033333333333,"stallMin":0,"opus":{"tokens":2186870,"output":13607,"cost":1.8393108000000002},"sonnet":{"tokens":2973739,"output":29805,"cost":0.7924534000000002},"ctxStart":145580,"ctxEnd":172462,"ctxGrowth":26882,"mainTurns":12,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":30,"peak":108762}],"pass":true,"tests":626,"lines":445,"estimate":"**Estimate:** about 9 steps with a large context here, so I gave the writing to a Sonnet sub-agent, then reviewed and corrected its work myself."},{"id":"C-large-r2","opt":"C","size":"large","rep":"r2","cost":2.1863165999999996,"minutes":4.533333333333333,"cliMinutes":4.4866166666666665,"stallMin":0,"opus":{"tokens":1843605,"output":10416,"cost":1.6270506000000002},"sonnet":{"tokens":1511902,"output":26587,"cost":0.5591111000000002},"ctxStart":145572,"ctxEnd":169668,"ctxGrowth":24096,"mainTurns":10,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":20,"peak":85736}],"pass":true,"tests":625,"lines":406,"estimate":null},{"id":"C-large-r3","opt":"C","size":"large","rep":"r3","cost":2.5475101,"minutes":4.516666666666667,"cliMinutes":4.481516666666667,"stallMin":0,"opus":{"tokens":4079323,"output":29370,"cost":2.5473552},"sonnet":{"tokens":0,"output":0,"cost":0},"ctxStart":145569,"ctxEnd":176533,"ctxGrowth":30964,"mainTurns":23,"delegated":false,"agents":[],"pass":true,"tests":620,"lines":364,"estimate":null},{"id":"C-small-r1","opt":"C","size":"small","rep":"r1","cost":1.1786602,"minutes":7.016666666666667,"cliMinutes":6.96225,"stallMin":0,"opus":{"tokens":575582,"output":5096,"cost":0.4617152},"sonnet":{"tokens":1900453,"output":34508,"cost":0.7167659},"ctxStart":47526,"ctxEnd":60612,"ctxGrowth":13086,"mainTurns":10,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":23,"peak":102557}],"pass":true,"tests":628,"lines":492,"estimate":"Frontend lesson 7, \"HTTP caching\", is written, and `npm test`, `npm run typecheck` and `npm run build` all pass. A Sonnet sub-agent did the work, as estimated at the start. I then read the lesson, looked at the diff and re-ran the checks here."},{"id":"C-small-r2","opt":"C","size":"small","rep":"r2","cost":1.1892554000000004,"minutes":6.283333333333333,"cliMinutes":6.21975,"stallMin":0,"opus":{"tokens":488219,"output":5871,"cost":0.43608640000000004},"sonnet":{"tokens":2204949,"output":34774,"cost":0.7529898999999999},"ctxStart":47524,"ctxEnd":57600,"ctxGrowth":10076,"mainTurns":9,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":26,"peak":103861}],"pass":true,"tests":629,"lines":560,"estimate":null},{"id":"C-small-r3","opt":"C","size":"small","rep":"r3","cost":1.4049979000000004,"minutes":7.4,"cliMinutes":7.362016666666666,"stallMin":0,"opus":{"tokens":781245,"output":7431,"cost":0.50579},"sonnet":{"tokens":2932169,"output":40459,"cost":0.8990287999999997},"ctxStart":47778,"ctxEnd":60955,"ctxGrowth":13177,"mainTurns":14,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":33,"peak":110948}],"pass":true,"tests":637,"lines":625,"estimate":null},{"id":"D-large-r1","opt":"D","size":"large","rep":"r1","cost":1.6980707000000004,"minutes":4.366666666666666,"cliMinutes":4.328,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":2830737,"output":33825,"cost":1.6979158000000003},"ctxStart":143952,"ctxEnd":185335,"ctxGrowth":41383,"mainTurns":15,"delegated":false,"agents":[],"pass":true,"tests":623,"lines":419,"estimate":null},{"id":"D-large-r2","opt":"D","size":"large","rep":"r2","cost":1.7360249,"minutes":3.8333333333333335,"cliMinutes":3.7946333333333335,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":4486538,"output":26823,"cost":1.73587},"ctxStart":143951,"ctxEnd":173912,"ctxGrowth":29961,"mainTurns":26,"delegated":false,"agents":[],"pass":true,"tests":620,"lines":340,"estimate":null},{"id":"D-large-r3","opt":"D","size":"large","rep":"r3","cost":1.7269398,"minutes":3.9833333333333334,"cliMinutes":3.9445333333333332,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":4374652,"output":27092,"cost":1.7267869},"ctxStart":143945,"ctxEnd":173770,"ctxGrowth":29825,"mainTurns":25,"delegated":false,"agents":[],"pass":true,"tests":622,"lines":326,"estimate":null},{"id":"D-small-r1","opt":"D","size":"small","rep":"r1","cost":0.8019585,"minutes":3.683333333333333,"cliMinutes":3.6355666666666666,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":2167427,"output":27119,"cost":0.801801},"ctxStart":44535,"ctxEnd":108789,"ctxGrowth":64254,"mainTurns":23,"delegated":false,"agents":[],"pass":true,"tests":622,"lines":296,"estimate":null},{"id":"D-small-r2","opt":"D","size":"small","rep":"r2","cost":0.7132388999999998,"minutes":2.9833333333333334,"cliMinutes":2.940733333333333,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":1575073,"output":18314,"cost":0.7130813999999998},"ctxStart":44538,"ctxEnd":95949,"ctxGrowth":51411,"mainTurns":19,"delegated":false,"agents":[],"pass":true,"tests":619,"lines":301,"estimate":null},{"id":"D-small-r3","opt":"D","size":"small","rep":"r3","cost":0.7340289,"minutes":3.35,"cliMinutes":3.3121666666666667,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":2135430,"output":24444,"cost":0.7338714},"ctxStart":44537,"ctxEnd":104664,"ctxGrowth":60127,"mainTurns":24,"delegated":false,"agents":[],"pass":true,"tests":622,"lines":325,"estimate":null},{"id":"E-large-r1","opt":"E","size":"large","rep":"r1","cost":1.6116711999999989,"minutes":5.116666666666666,"cliMinutes":5.067566666666667,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":4483208,"output":34879,"cost":1.6115162999999988},"ctxStart":145326,"ctxEnd":170435,"ctxGrowth":25109,"mainTurns":11,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":25,"peak":108099}],"pass":true,"tests":623,"lines":355,"estimate":null},{"id":"E-large-r2","opt":"E","size":"large","rep":"r2","cost":1.543412,"minutes":5.116666666666666,"cliMinutes":5.067166666666667,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":3859258,"output":39546,"cost":1.5432571000000002},"ctxStart":145326,"ctxEnd":172027,"ctxGrowth":26701,"mainTurns":12,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":22,"peak":86695}],"pass":true,"tests":624,"lines":419,"estimate":null},{"id":"E-large-r3","opt":"E","size":"large","rep":"r3","cost":1.6631851999999998,"minutes":5.15,"cliMinutes":5.1149,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":5069289,"output":35414,"cost":1.6630322999999998},"ctxStart":145326,"ctxEnd":166068,"ctxGrowth":20742,"mainTurns":10,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":33,"peak":112897}],"pass":true,"tests":621,"lines":321,"estimate":null},{"id":"E-small-r1","opt":"E","size":"small","rep":"r1","cost":1.0902623999999996,"minutes":4.8,"cliMinutes":4.76645,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":3745974,"output":31777,"cost":1.0900991999999996},"ctxStart":47543,"ctxEnd":65925,"ctxGrowth":18382,"mainTurns":12,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":33,"peak":107048}],"pass":true,"tests":621,"lines":388,"estimate":null},{"id":"E-small-r2","opt":"E","size":"small","rep":"r2","cost":0.7874033,"minutes":3.7333333333333334,"cliMinutes":0.49645,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":1634347,"output":25900,"cost":0.7872401000000001},"ctxStart":47551,"ctxEnd":63399,"ctxGrowth":15848,"mainTurns":9,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":16,"peak":94344}],"pass":true,"tests":630,"lines":510,"estimate":null},{"id":"E-small-r3","opt":"E","size":"small","rep":"r3","cost":1.0130091,"minutes":5.15,"cliMinutes":5.124216666666666,"stallMin":0,"opus":{"tokens":0,"output":0,"cost":0},"sonnet":{"tokens":3165267,"output":33815,"cost":1.0128459},"ctxStart":47548,"ctxEnd":64545,"ctxGrowth":16997,"mainTurns":9,"delegated":true,"agents":[{"model":"claude-sonnet-5-5","turns":30,"peak":102228}],"pass":true,"tests":625,"lines":468,"estimate":null}];
+const NAMES={A:'Opus does it itself',B:'Opus delegates to Sonnet',C:'Opus uses the rule',D:'Sonnet does it itself',E:'Sonnet delegates to Sonnet'};
+const $=id=>document.getElementById(id),tip=$('tip');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+const cells=[];for(const size of['small','large'])for(const o of'ABCDE')cells.push({o,size,runs:R.filter(r=>r.opt===o&&r.size===size)});
+const cell=(o,s)=>cells.find(c=>c.o===o&&c.size===s);
+const sizeName={small:'Small start (about 45k)',large:'Large start (about 145k)'};
+const nm=c=>`<div class="nm">${c.o}. ${esc(NAMES[c.o])}</div>`;
+function chart(id,parts,each,fmt,sub){
+ const max=Math.max(...cells.flatMap(c=>[...c.runs.map(each),parts(c).reduce((s,p)=>s+p.v,0)]));
+ $(id).innerHTML=['small','large'].map(size=>`<h3>${sizeName[size]}</h3><div class="bars">`+cells.filter(c=>c.size===size).map(c=>{
+  const ps=parts(c).filter(p=>p.v>0),tot=ps.reduce((s,p)=>s+p.v,0);
+  return `<div class="row">${nm(c)}<div class="track">${ps.map(p=>`<div class="seg" style="width:${p.v/max*100}%;background:${p.c}" data-tip="${esc(p.t+': '+fmt(p.v))}"></div>`).join('')}${c.runs.map(r=>`<span class="tick" style="left:${each(r)/max*100}%" data-tip="${esc('Run '+r.rep.slice(1)+': '+fmt(each(r)))}"></span>`).join('')}</div><div class="val">${fmt(tot)}${sub?`<small>${sub(c)}</small>`:''}</div></div>`}).join('')+'</div>').join('');
+}
+const O='#338ced',S='#e76624',K='#8fd3ff';
+const $f=v=>'$'+v.toFixed(2),M=v=>(v/1e6).toFixed(1)+'M',kk=v=>Math.round(v/1000)+'k',mn=v=>v.toFixed(1)+' min';
+const rng=(c,f,fm)=>{const v=c.runs.map(f);return fm(Math.min(...v))+'–'+fm(Math.max(...v))};
+chart('cost',c=>[{v:avg(c.runs.map(r=>r.opus.cost)),c:O,t:'Opus, average'},{v:avg(c.runs.map(r=>r.sonnet.cost)),c:S,t:'Sonnet, average'}],r=>r.cost,$f,c=>rng(c,r=>r.cost,$f));
+chart('tok',c=>[{v:avg(c.runs.map(r=>r.opus.tokens)),c:O,t:'Opus, average'},{v:avg(c.runs.map(r=>r.sonnet.tokens)),c:S,t:'Sonnet, average'}],r=>r.opus.tokens+r.sonnet.tokens,M,c=>rng(c,r=>r.opus.tokens+r.sonnet.tokens,M));
+chart('ctx',c=>[{v:med(c.runs.map(r=>r.ctxGrowth)),c:K,t:'Median growth'}],r=>r.ctxGrowth,kk,c=>rng(c,r=>r.ctxGrowth,kk));
+chart('time',c=>[{v:med(c.runs.map(r=>r.minutes-r.stallMin)),c:K,t:'Median'}],r=>r.minutes-r.stallMin,mn,c=>rng(c,r=>r.minutes-r.stallMin,mn));
+const ca=(o,s)=>avg(cell(o,s).runs.map(r=>r.cost)),pct=(a,b)=>Math.round((1-a/b)*100);
+$('figs').innerHTML=[
+ [`<em>−${pct(ca('B','large'),ca('A','large'))}%</em>`,`Opus delegating vs doing it itself, large start ($${ca('B','large').toFixed(2)} vs $${ca('A','large').toFixed(2)})`],
+ [`<em>−${pct(ca('C','small'),ca('A','small'))}%</em>`,`Opus with the rule vs doing it itself, small start`],
+ [`$${ca('D','small').toFixed(2)}`,'Cheapest: Sonnet does it itself, small start'],
+ ['25 of 25','runs passed test, typecheck and build'],
+].map(([n,t])=>`<div class="fig"><div class="n">${n}</div><div class="t">${t}</div></div>`).join('');
+const C=R.filter(r=>r.opt==='C').sort((a,b)=>a.size===b.size?a.rep.localeCompare(b.rep):a.size==='small'?-1:1);
+const est={'C-small-r1':12,'C-small-r2':11,'C-small-r3':12,'C-large-r1':9,'C-large-r2':10,'C-large-r3':9};
+$('rule').innerHTML=`<thead><tr><th>Run</th><th class="l">Decision</th><th>Estimated steps</th><th>Actual turns, main + agent</th><th>Cost</th></tr></thead><tbody>`+
+ C.map(r=>{const at=r.mainTurns+r.agents.reduce((s,a)=>s+a.turns,0);return `<tr><td>${r.size} ${r.rep}</td><td class="l">${r.delegated?'Delegated':'Did it itself'}</td><td>${est[r.id]}</td><td>${at} (${r.mainTurns} + ${r.agents.reduce((s,a)=>s+a.turns,0)})</td><td>$${r.cost.toFixed(2)}</td></tr>`}).join('')+'</tbody>';
+$('find').innerHTML=[
+ `<b>Opus in charge: delegate.</b> Delegating cost $${ca('B','small').toFixed(2)} vs $${ca('A','small').toFixed(2)} at the small start, and $${ca('B','large').toFixed(2)} vs $${ca('A','large').toFixed(2)} at the large start. The saving in dollars doubles with the larger context, as the rule assumes.`,
+ `<b>Sonnet in charge: it depends on context, as the rule says.</b> At the small start, doing it itself was cheaper ($${ca('D','small').toFixed(2)} vs $${ca('E','small').toFixed(2)}). At the large start, delegating was slightly cheaper ($${ca('E','large').toFixed(2)} vs $${ca('D','large').toFixed(2)}), within the spread.`,
+ `<b>Sonnet throughout was cheapest overall.</b> Sonnet doing it itself cost about a third of Opus doing it itself at the small start, and both passed every check.`,
+ `<b>Delegating keeps the main session lean.</b> Median context growth was 13–39k when delegating vs 30–84k when doing the work itself.`,
+ `<b>The rule's decision held, its arithmetic did not.</b> It undercounted steps by 3–4×. Replace "count the steps" with a simpler test: about 5+ files to write or a full check cycle means delegate when Opus is in charge.`,
+].map(s=>`<li>${s}</li>`).join('');
+document.addEventListener('pointerover',e=>{const d=e.target.closest('[data-tip]');if(!d){tip.style.display='none';return}tip.textContent=d.dataset.tip;tip.style.display='block'});
+document.addEventListener('pointermove',e=>{tip.style.left=Math.min(e.clientX+12,innerWidth-290)+'px';tip.style.top=(e.clientY+14)+'px'});
+}
+</script>
+</body>
+</html>

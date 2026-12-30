@@ -1,0 +1,1 @@
+How to work: delegate the implementation to one sub-agent running on Sonnet (the Agent tool with model "sonnet"), giving it a self-contained brief. Then check its result yourself (read the diff, run the checks) and fix anything that is wrong.

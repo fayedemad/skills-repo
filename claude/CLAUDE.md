@@ -27,3 +27,13 @@ Delegate only when the task is big enough to be worth it: a sub-agent starts fro
 | Hard bugs | sub-agent on Opus with fresh context |
 
 Give each sub-agent a self-contained brief, and check its result before reporting it as done.
+
+### Do it here or delegate
+
+Before work that is more than a few small edits, say in one line whether you will do it here or delegate it, and why, so I can overrule it. Decide by the size of the work and the main session's model, not by counting steps: step estimates come out 3 to 4 times too low.
+
+- Main session on Opus: delegate to a sub-agent on Sonnet when the work means writing about 5 or more files or running a full test, typecheck and build cycle. It costs about 35 to 50% less, and the saving grows with the main session's context.
+- Main session on Sonnet, early in a session (context around 50k): do it here. Delegating to another Sonnet costs more.
+- Main session on Sonnet with a large context (around 150k): either costs about the same. Delegate to keep the context lean.
+
+Evidence: evidence/delegation-rule/ in the skills repo.

@@ -1,0 +1,3 @@
+How to work: before starting, decide whether to do this yourself or delegate it to a sub-agent on Sonnet, using this rule, and state your estimate in one line. Then follow your decision.
+
+Rule: count the steps (roughly one per file to read or write, plus a test run and a fix round for each piece). Cost here = steps x your current context size, at the Opus rate. Cost delegated = about 20k start-up plus what the agent reads, times its steps, at the Sonnet rate, plus about 3 steps here to check the result. Under about 5 steps: do it here. Over about 10 steps: delegate. In between: depends on how big your context is. Parallel agents only when they do not share files. If the result is likely to need heavy rewriting, do it here.

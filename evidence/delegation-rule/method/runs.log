@@ -1,0 +1,59 @@
+A-large-r1 test=0 typecheck=0 build=0
+B-large-r1 test=0 typecheck=0 build=0
+C-large-r1 test=0 typecheck=0 build=0
+D-large-r1 test=0 typecheck=0 build=0
+E-large-r1 test=0 typecheck=0 build=0
+A-small-r1 exit=0 secs=361
+A-small-r1 test=0 typecheck=0 build=0
+B-small-r1 exit=0 secs=421
+B-small-r1 test=0 typecheck=0 build=0
+C-small-r1 exit=0 secs=421
+C-small-r1 test=0 typecheck=0 build=0
+D-small-r1 exit=0 secs=221
+D-small-r1 test=0 typecheck=0 build=0
+E-small-r1 exit=0 secs=288
+E-small-r1 test=0 typecheck=0 build=0
+base opus r2 exit=0
+A-large-r2 exit=0 secs=569
+A-large-r2 test=0 typecheck=0 build=0
+B-large-r2 exit=0 secs=326
+B-large-r2 test=0 typecheck=0 build=0
+C-large-r2 exit=0 secs=272
+C-large-r2 test=0 typecheck=0 build=0
+base sonnet r2 exit=0
+D-large-r2 exit=0 secs=230
+D-large-r2 test=0 typecheck=0 build=0
+E-large-r2 exit=0 secs=307
+E-large-r2 test=0 typecheck=0 build=0
+A-small-r2 exit=0 secs=346
+A-small-r2 test=0 typecheck=0 build=0
+B-small-r2 exit=0 secs=399
+B-small-r2 test=0 typecheck=0 build=0
+C-small-r2 exit=0 secs=377
+C-small-r2 test=0 typecheck=0 build=0
+D-small-r2 exit=0 secs=179
+D-small-r2 test=0 typecheck=0 build=0
+E-small-r2 exit=0 secs=224
+E-small-r2 test=0 typecheck=0 build=0
+base opus r3 exit=0
+A-large-r3 exit=0 secs=316
+A-large-r3 test=0 typecheck=0 build=0
+B-large-r3 exit=0 secs=342
+B-large-r3 test=0 typecheck=0 build=0
+C-large-r3 exit=0 secs=271
+C-large-r3 test=0 typecheck=0 build=0
+base sonnet r3 exit=0
+D-large-r3 exit=0 secs=239
+D-large-r3 test=0 typecheck=0 build=0
+E-large-r3 exit=0 secs=309
+E-large-r3 test=0 typecheck=0 build=0
+A-small-r3 exit=0 secs=496
+A-small-r3 test=0 typecheck=0 build=0
+B-small-r3 exit=0 secs=424
+B-small-r3 test=0 typecheck=0 build=0
+C-small-r3 exit=0 secs=444
+C-small-r3 test=0 typecheck=0 build=0
+D-small-r3 exit=0 secs=201
+D-small-r3 test=0 typecheck=0 build=0
+E-small-r3 exit=0 secs=309
+E-small-r3 test=0 typecheck=0 build=0
